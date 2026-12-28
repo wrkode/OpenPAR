@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# Proposes updates of the pinned GitHub Actions. There is no entry for Cargo:
+# the workspace has no third-party crates, and tools/check.sh fails when one
+# appears. The versions of Rust and Kani are updated by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: ci
