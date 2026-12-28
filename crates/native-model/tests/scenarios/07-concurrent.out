@@ -1,0 +1,31 @@
+partitions 3
+start A
+  -> accepted
+start B
+  -> accepted
+start C
+  -> accepted
+tick 3
+  -> done; completed start A; completed start B; completed start C
+restart A
+  -> accepted
+stop A version=4
+  -> refused stale
+stop A
+  -> refused busy
+stop B
+  -> accepted
+tick 3
+  -> done; completed stop B
+show
+  A running guest=stopped op=restart next scrub version=3 epoch=1 progress=2 uncertain=- memory=image
+  B stopped guest=stopped op=- version=4 epoch=1 progress=2 uncertain=- memory=image
+  C running guest=runs op=- version=2 epoch=1 progress=3 uncertain=- memory=image
+  platform=ok endpoint=up tick=6
+tick 3
+  -> done; completed restart A
+show
+  A running guest=runs op=- version=4 epoch=2 progress=2 uncertain=- memory=image
+  B stopped guest=stopped op=- version=4 epoch=1 progress=2 uncertain=- memory=image
+  C running guest=runs op=- version=2 epoch=1 progress=6 uncertain=- memory=image
+  platform=ok endpoint=up tick=9

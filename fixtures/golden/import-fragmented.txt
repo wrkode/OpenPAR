@@ -1,0 +1,54 @@
+openpar-inventory 4
+platform x
+granule 4096
+smt off
+processors complete
+node 0
+cpu 0 core 0 socket 0 node 0 kind uniform
+cpu 2 core 2 socket 0 node 0 kind uniform
+cpu 4 core 4 socket 0 node 0 kind uniform
+cpu 6 core 6 socket 0 node 0 kind uniform
+cpu 8 core 8 socket 0 node 0 kind uniform
+cpu 10 core 10 socket 0 node 0 kind uniform
+cpu 12 core 12 socket 0 node 0 kind uniform
+cpu 14 core 14 socket 0 node 0 kind uniform
+memory 0x0 0x9f000 node 0
+memory 0x100000 0x3bf00000 node 0
+memory 0x3c001000 0x6a000000 node 0
+memory 0x100000000 0x140000000 node 0
+memory 0x141000000 0x1c0000000 node 0
+reserved 0x20000000 0x20002000 firmware
+reserved 0x30000000 0x30001000 firmware
+reserved 0x58000000 0x5a000000 device-dma
+reserved 0x180000000 0x180002000 other
+pci complete
+bridge 0000:00:1c.0 secondary 3 subordinate 3 class 060400 parent root firmware-dma no remapped unknown
+bridge 0000:00:1c.1 secondary 4 subordinate 4 class 060400 parent root firmware-dma no remapped unknown
+device 0000:03:00.0 class 020000 parent 0000:00:1c.0 firmware-dma no remapped yes
+device 0000:04:00.0 class 020000 parent 0000:00:1c.1 firmware-dma no remapped yes
+domain dma device:0000:03:00.0 device:0000:03:00.0 reported
+domain dma device:0000:04:00.0 device:0000:04:00.0 reported
+domain interrupt device:0000:03:00.0 device:0000:03:00.0 reported
+domain interrupt device:0000:04:00.0 device:0000:04:00.0 reported
+domain reset device:0000:03:00.0 device:0000:03:00.0 inferred
+domain reset device:0000:04:00.0 device:0000:04:00.0 inferred
+cpu-die 0 0
+cpu-die 2 0
+cpu-die 4 0
+cpu-die 6 0
+cpu-die 8 0
+cpu-die 10 0
+cpu-die 12 0
+cpu-die 14 0
+numbering 0 number 0 package 0 die 0 core 0
+numbering 2 number 1 package 0 die 0 core 1
+numbering 4 number 2 package 0 die 0 core 2
+numbering 6 number 3 package 0 die 0 core 3
+numbering 8 number 4 package 0 die 0 core 4
+numbering 10 number 5 package 0 die 0 core 5
+numbering 12 number 6 package 0 die 0 core 6
+numbering 14 number 7 package 0 die 0 core 7
+feature ept yes observed hardware-advertisement
+feature interrupt-remapping yes derived
+feature vmx yes observed hardware-advertisement
+feature vt-d yes observed firmware-description

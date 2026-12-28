@@ -1,0 +1,52 @@
+Rejected: E_LIMIT_EXCEEDED limit=segments allowed=1 found=2
+  [UnsupportedCapability] The machine is larger than the runtime can handle.
+Rejected: E_CAPABILITY_UNKNOWN capability=dma-remapping subject=platform because=devices-present
+  [InsufficientEvidence] It is not known whether the runtime provides this. Unknown counts as no.
+Rejected: E_CAPABILITY_UNKNOWN capability=interrupt-remapping subject=platform because=devices-present
+  [InsufficientEvidence] It is not known whether the runtime provides this. Unknown counts as no.
+Rejected: E_CONDITION_UNMET capability=host-independence subject=platform because=requested condition=no-management-guest
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=host-independence subject=platform because=requested stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_CONDITION_UNMET capability=exclusive-cpu subject=partition:1 because=baseline condition=dedicated-processors
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=exclusive-cpu subject=partition:1 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_CONDITION_UNMET capability=private-memory subject=partition:1 because=baseline condition=disjoint-ranges
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_CONDITION_UNMET capability=private-memory subject=partition:1 because=baseline condition=setup-verified
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_CONDITION_UNMET capability=private-memory subject=partition:1 because=baseline condition=tested-configuration
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=private-memory subject=partition:1 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_CAPABILITY_UNKNOWN capability=dma-remapping subject=partition:1 because=owns-device
+  [InsufficientEvidence] It is not known whether the runtime provides this. Unknown counts as no.
+Rejected: E_CAPABILITY_UNKNOWN capability=interrupt-remapping subject=partition:1 because=owns-device
+  [InsufficientEvidence] It is not known whether the runtime provides this. Unknown counts as no.
+Rejected: E_CAPABILITY_UNSUPPORTED capability=operator-relaunch subject=partition:1 because=requested
+  [UnsupportedCapability] The runtime is known not to provide this.
+Rejected: E_CAPABILITY_UNSUPPORTED capability=device-reset-containment subject=partition:1 because=owns-device
+  [UnsupportedCapability] The runtime is known not to provide this.
+Rejected: E_CONDITION_UNMET capability=exclusive-cpu subject=partition:2 because=baseline condition=dedicated-processors
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=exclusive-cpu subject=partition:2 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_CONDITION_UNMET capability=private-memory subject=partition:2 because=baseline condition=disjoint-ranges
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_CONDITION_UNMET capability=private-memory subject=partition:2 because=baseline condition=setup-verified
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_CONDITION_UNMET capability=private-memory subject=partition:2 because=baseline condition=tested-configuration
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=private-memory subject=partition:2 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_CAPABILITY_UNKNOWN capability=dma-remapping subject=partition:2 because=owns-device
+  [InsufficientEvidence] It is not known whether the runtime provides this. Unknown counts as no.
+Rejected: E_CAPABILITY_UNKNOWN capability=interrupt-remapping subject=partition:2 because=owns-device
+  [InsufficientEvidence] It is not known whether the runtime provides this. Unknown counts as no.
+Rejected: E_CAPABILITY_UNSUPPORTED capability=operator-relaunch subject=partition:2 because=requested
+  [UnsupportedCapability] The runtime is known not to provide this.
+Rejected: E_CAPABILITY_UNSUPPORTED capability=device-reset-containment subject=partition:2 because=owns-device
+  [UnsupportedCapability] The runtime is known not to provide this.
+Rejected: E_FEATURE_UNDERIVED feature=interrupt-remapping
+  [InsufficientEvidence] The profile needs a feature that the inventory states as derived, but its rule does not reproduce it from the inventory's own observations, or it has no rule.

@@ -1,0 +1,2 @@
+Rejected: E_CORE_CONFLICT core=1 first=partition:1 second=partition:2
+  [InvalidRequest] Two holders claim the same core.

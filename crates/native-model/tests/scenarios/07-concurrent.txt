@@ -1,0 +1,15 @@
+# Requests that meet: two for A issued for the same state, one issued while A
+# is busy, and one for B that runs at the same time as A's.
+partitions 3
+start A
+start B
+start C
+tick 3
+restart A
+stop A version=4
+stop A
+stop B
+tick 3
+show
+tick 3
+show

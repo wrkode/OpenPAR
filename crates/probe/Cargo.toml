@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "openpar-probe"
+version = "0.0.3"
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Experimental UEFI discovery probe of OpenPAR, for software emulation."
+
+[features]
+# Measures stack use by painting the stack below the entry frame. Only for
+# runs under emulation: tools/check.sh makes sure that the default build carries
+# none of it.
+# Select it only when building a probe for tools/uefi/run.py.
+emulation-instrumentation = []
+
+[dependencies]
+openpar-core = { path = "../core" }
+openpar-tables = { path = "../tables" }
+
+[dev-dependencies]
+openpar-capture = { path = "../capture" }

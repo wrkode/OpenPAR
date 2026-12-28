@@ -1,0 +1,15 @@
+# One sequencing authority per scope. A second client numbering on its own is
+# refused outright; two orders from the same sequence with the same number:
+# only the first counts.
+partitions 2
+start A
+answer A
+restart A seq=2
+restart A nonce=9
+answer A
+stop A nonce=9
+stop A nonce=7
+stop A nonce=10
+answer A
+contain B seq=2
+show

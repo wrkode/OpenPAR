@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "openpar-native-model"
+version = "0.0.3"
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Models of OpenPAR partition lifecycle, and the handover contract of its boot stage and monitor. Not a runtime."
+
+[dependencies]
+openpar-core = { path = "../core" }
+openpar-digest = { path = "../digest" }
+
+[dev-dependencies]
+openpar-plan = { path = "../plan" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }

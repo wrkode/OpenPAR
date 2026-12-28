@@ -1,0 +1,15 @@
+# A report is lost; the step times out; when the report finally arrives it
+# belongs to an operation that has ended and changes nothing.
+partitions 2
+start A
+answer A
+start B
+answer B
+restart A
+done A
+clock 5
+done A stale
+show
+recover A
+answer A
+show

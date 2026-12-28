@@ -1,0 +1,17 @@
+# An exit for a partition that is not running is a monitor-integrity
+# failure, whatever the evidence; so is guest entry refused for state only
+# the monitor builds; an unclassified exit is unknown containment.
+record processors=1 structures=1
+exit triple-fault contained => failed:monitorintegrity state=contained
+record processors=1 structures=1
+request boot plan => accepted
+step => accepted
+step => accepted
+step => accepted state=running
+exit monitor-state contained => failed:monitorintegrity state=contained
+record processors=1 structures=1
+request boot plan => accepted
+step => accepted
+step => accepted
+step => accepted
+exit unclassified contained => failed:unknowncontainment state=contained

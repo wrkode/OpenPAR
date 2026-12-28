@@ -1,0 +1,22 @@
+# Must be refused. The same plan aimed at the reviewed example runtime.
+openpar-intent 2
+target runtime example-runtime revision r1 configuration static
+monitor resident
+claim monitor memory-size 0x1000000
+claim monitor locality any
+claim partition:1 core-count 1
+claim partition:1 memory-size 0x10000000
+claim partition:1 locality any
+claim partition:2 core-count 1
+claim partition:2 memory-size 0x10000000
+claim partition:2 locality any
+require platform host-independence
+require partition:1 operator-relaunch
+require partition:2 operator-relaunch
+require partition:1 fault-containment
+require partition:2 fault-containment
+assume partition:1 dedicated-processors
+assume partition:2 dedicated-processors
+assume partition:1 disjoint-ranges
+assume partition:2 disjoint-ranges
+assume platform no-management-guest

@@ -1,0 +1,35 @@
+# Laptop, four equal cores with SMT, one wired port that shares a group and a line.
+# Synthetic. Describes no real machine.
+openpar-capture 1
+x-collected never
+granule bytes=4096
+smt state=on
+node id=0
+cpu id=0 package=0 die=0 core=0 node=0 kind=uniform number=0
+cpu id=2 package=0 die=0 core=1 node=0 kind=uniform number=1
+cpu id=4 package=0 die=0 core=2 node=0 kind=uniform number=2
+cpu id=6 package=0 die=0 core=3 node=0 kind=uniform number=3
+cpu id=1 package=0 die=0 core=0 node=0 kind=uniform number=4
+cpu id=3 package=0 die=0 core=1 node=0 kind=uniform number=5
+cpu id=5 package=0 die=0 core=2 node=0 kind=uniform number=6
+cpu id=7 package=0 die=0 core=3 node=0 kind=uniform number=7
+memory start=0x0 end=0xa0000 node=0
+memory start=0x100000 end=0x7a000000 node=0
+memory start=0x100000000 end=0x480000000 node=0
+reserved start=0x9f000 end=0xa0000 reason=firmware
+reserved start=0x60000000 end=0x64000000 reason=firmware
+reserved start=0x7a000000 end=0x80000000 reason=firmware
+reserved start=0x76000000 end=0x7a000000 reason=device-dma
+pci list=complete
+bridge at=0000:00:1d.0 secondary=1 subordinate=1 class=060400 parent=root
+bridge at=0000:00:1d.1 secondary=2 subordinate=2 class=060400 parent=root
+device at=0000:00:02.0 class=030000 parent=root dma-group=0 remap=yes line=unknown reset=function firmware-dma=yes
+device at=0000:00:14.0 class=0c0330 parent=root dma-group=3 remap=yes line=unknown reset=unknown firmware-dma=yes
+device at=0000:00:1f.3 class=040300 parent=root dma-group=8 remap=yes line=16 reset=unknown firmware-dma=no
+device at=0000:00:1f.6 class=020000 parent=root dma-group=8 remap=yes line=16 reset=function firmware-dma=no
+device at=0000:01:00.0 class=010802 parent=0000:00:1d.0 dma-group=12 remap=yes line=none reset=function firmware-dma=no
+device at=0000:02:00.0 class=028000 parent=0000:00:1d.1 dma-group=13 remap=yes line=none reset=function firmware-dma=no
+feature name=vmx state=yes
+feature name=ept state=yes
+feature name=vt-d state=yes
+feature name=interrupt-remapping state=yes

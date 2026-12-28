@@ -1,0 +1,24 @@
+# Bounded identifiers: operation instance numbers, execution epochs and
+# platform failure epochs. Used up, each refuses what would reuse it; a
+# partition that cannot launch again can still be stopped, and one without
+# operation numbers can still be contained.
+partitions 2
+start A
+answer A
+start B
+answer B
+exhaust A epochs
+restart A
+stop A
+answer A
+exhaust B ids
+stop B
+# Without instance numbers no operation can run; containment needs none.
+contain B
+exhaust failures
+fault platform none
+observe-platform 3 yes
+recover-platform
+exhaust clock
+clock
+show

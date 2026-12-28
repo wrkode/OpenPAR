@@ -1,0 +1,10 @@
+# The same report twice, and a report for a step not yet awaited.
+partitions 2
+start A
+answer A
+restart A
+done A
+done A dup
+done A early
+answer A
+show

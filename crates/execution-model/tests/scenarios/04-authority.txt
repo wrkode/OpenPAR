@@ -1,0 +1,13 @@
+# No authority stands in for another; B, C and D are not executed.
+record processors=1 structures=1
+request boot restart => refused:decided:authority state=defined
+request reboot self => refused:state
+request boot plan => accepted
+step => accepted
+step => accepted
+step => accepted state=running
+request reboot restart => refused:decided:authority state=running
+request restart self => refused:decided:authority
+request reassign reconfiguration => refused:phase:c state=running
+request reclaim reclamation => refused:phase:d
+request reclaim recovery => refused:decided:authority

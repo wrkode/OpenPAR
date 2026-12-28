@@ -1,0 +1,17 @@
+# An authorization is issued, then revoked. While the revocation is not
+# delivered, the monitor still accepts the old authorization: issuing the
+# revocation is not its effect. Once the revocation is delivered and
+# acknowledged, an authorization at or below its number is refused.
+partitions 2
+start A
+answer A
+prepare old restart A
+prepare cancel revoke A
+deliver old
+answer A
+show
+prepare old2 stop A
+prepare cancel2 revoke A
+deliver cancel2
+deliver old2
+show

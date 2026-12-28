@@ -1,0 +1,15 @@
+# Two independent failures at the same logical time, in disjoint scopes, and a
+# crash in a third partition: each acts on its own scope.
+partitions 4
+start A
+answer A
+start B
+answer B
+start C
+answer C
+start D
+answer D
+fault A devices
+fault C memory
+crash D
+show

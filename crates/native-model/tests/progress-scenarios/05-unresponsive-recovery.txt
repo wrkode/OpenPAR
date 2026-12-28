@@ -1,0 +1,15 @@
+# A crashes; its recovery waits for processors that never answer: quarantined.
+# Later reports for it are stale. B never notices.
+partitions 2
+start A
+answer A
+start B
+answer B
+crash A
+recover A
+clock 5
+show
+done A stale
+recover A
+run B 4
+show

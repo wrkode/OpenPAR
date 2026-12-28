@@ -1,0 +1,10 @@
+# An exit that only a defect of the monitor's own tables can cause reaches
+# the platform: every partition fails.
+partitions 3
+start A
+start B
+start C
+tick 3
+resume B
+platform-exit B
+show

@@ -1,0 +1,18 @@
+platform=synthetic-single
+monitor=resident
+monitor cores=none memory=[0x200000,0x1200000) devices=none
+partition:1 cores=0 memory=[0x1200000,0x11200000) devices=none
+partition:2 cores=1 memory=[0x11200000,0x21200000) devices=none
+unassigned cores=2-3 memory=[0x21200000,0x80000000)@0 devices=none
+account cores total=4 monitor=0 partitions=2 held=0 unassigned=2
+account bytes total=0x80000000 reserved=0x200000 monitor=0x1000000 partitions=0x20000000 held=0x0 unassigned=0x5ee00000
+account devices total=0 monitor=0 partitions=0 held=0 unassigned=0
+identity inventory sha256:2f7892a14392ba987c0e465e39379f70d0f495448eef56d6843b2106881940e1
+identity intent sha256:eff5f9cd617efce9665bdbfd3c33538b31a1634410cd7c8564906f0430bc01c3
+identity plan sha256:3cbadc460890dd4838a20b426cd7cf5cddbaede7e56b316713799855317da43a
+identity evidence sha256:ea476b096af414913d167c69afa6e1b9321f7addf016674f830532b5c03088c6
+identity policy ...
+identity admission ...
+scope=model@1/two-partitions/synthetic-single
+Admitted for simulation only, with 2 modeled guests. The profile is an unauthenticated file.
+No hardware changes. Not a launch approval.

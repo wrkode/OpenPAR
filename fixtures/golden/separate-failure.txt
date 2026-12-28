@@ -1,0 +1,4 @@
+Rejected: E_DOMAIN_UNKNOWN holder=partition:1 resource=core:0 kind=failure
+  [InsufficientEvidence] It is not known what else shares this dependency, so separation cannot be shown.
+Rejected: E_DOMAIN_UNKNOWN holder=partition:1 resource=core:64 kind=failure
+  [InsufficientEvidence] It is not known what else shares this dependency, so separation cannot be shown.

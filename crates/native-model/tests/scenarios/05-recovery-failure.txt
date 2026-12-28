@@ -1,0 +1,17 @@
+# A crashes, and its recovery fails while memory is cleared: A is quarantined
+# and stays so, whatever happens next.
+partitions 2
+start A
+start B
+tick 3
+crash A
+recover A
+tick 3
+show
+fail A
+show
+recover A
+start A
+fault A all
+fault platform none
+show

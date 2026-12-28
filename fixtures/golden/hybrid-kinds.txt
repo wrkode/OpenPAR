@@ -1,0 +1,19 @@
+platform=synthetic-server
+monitor=resident
+monitor cores=none memory=[0x100000,0x1100000) devices=none
+partition:1 cores=0,8 memory=[0x1100000,0x41100000) devices=none
+partition:2 cores=64,66,68,70,72,74 memory=[0x100000000,0x140000000) devices=0000:02:00.0
+shared cache level=3 kind=unified first-core=0 by=partition:1,partition:2
+unassigned cores=76,78 memory=[0x0,0x9f000)@0,[0x41100000,0x60000000)@0,[0x64000000,0x76000000)@0,[0x140000000,0x480000000)@0 devices=0000:00:02.0,0000:00:14.0,0000:00:1f.3,0000:00:1f.6,0000:01:00.0
+account cores total=10 monitor=0 partitions=8 held=0 unassigned=2
+account bytes total=0x3f9fa0000 reserved=0x8001000 monitor=0x1000000 partitions=0x80000000 held=0x0 unassigned=0x370f9f000
+account devices total=6 monitor=0 partitions=1 held=0 unassigned=5
+identity construction 4
+identity inventory sha256:d510f8751ba1aae50ae43aef1698b5ee0da4f15b8413ef673b58824c8c3686f4
+identity topology sha256:0e7cf02884e65a1766dec92d91a0026d56562d96ed49ff878bc906de3ae5186d
+identity firmware sha256:c786faa4e33c72c9e7ec15f709de35d51c44acc142ba63e9317ec44ec9006524
+identity operational sha256:8771830b4519fa1c52041b1526064c522894a3ba455be9163b005cc5206d2544
+identity discovery sha256:96130cb4e3904d89c5769c4562dd5aa2fcc17eab81443f20c1d964c2837f8362
+identity intent sha256:af7245f866d2b39d15f489c1f1a3677cfd6a5f5634fe4f9b30b80aa825eb3710
+identity plan sha256:3de7b4ca8ce12c40d288fc1885ebc2531b6c95af3a1763e38cc2fc89fc30e26d
+Simulation passed. No hardware changes. Runtime capabilities not evaluated.

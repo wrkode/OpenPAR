@@ -1,0 +1,28 @@
+# Two network cards that the DMA hardware cannot tell apart.
+# Synthetic. Describes no real machine.
+openpar-capture 1
+x-collected never
+granule bytes=4096
+smt state=off
+node id=0
+cpu id=0 package=0 die=0 core=0 node=0 kind=uniform number=0
+cpu id=2 package=0 die=0 core=1 node=0 kind=uniform number=1
+cpu id=4 package=0 die=0 core=2 node=0 kind=uniform number=2
+cpu id=6 package=0 die=0 core=3 node=0 kind=uniform number=3
+cpu id=8 package=0 die=0 core=4 node=0 kind=uniform number=4
+cpu id=10 package=0 die=0 core=5 node=0 kind=uniform number=5
+cpu id=12 package=0 die=0 core=6 node=0 kind=uniform number=6
+cpu id=14 package=0 die=0 core=7 node=0 kind=uniform number=7
+memory start=0x0 end=0xa0000 node=0
+memory start=0x100000 end=0x70000000 node=0
+memory start=0x100000000 end=0x1000000000 node=0
+reserved start=0x68000000 end=0x70000000 reason=firmware
+pci list=complete
+bridge at=0000:00:1c.0 secondary=3 subordinate=3 class=060400 parent=root
+bridge at=0000:00:1c.1 secondary=4 subordinate=4 class=060400 parent=root
+device at=0000:03:00.0 class=020000 parent=0000:00:1c.0 dma-group=10 remap=yes line=none reset=function firmware-dma=no
+device at=0000:04:00.0 class=020000 parent=0000:00:1c.1 dma-group=10 remap=yes line=none reset=function firmware-dma=no
+feature name=vmx state=yes
+feature name=ept state=yes
+feature name=vt-d state=yes
+feature name=interrupt-remapping state=yes

@@ -1,0 +1,14 @@
+# Kani harnesses of crates/execution-model by CI job. Every harness of
+# crates/execution-model/verify is named here exactly once; tools/ci/kani-parts.py
+# checks that and makes the CI matrix.
+#
+# part execution-model: the partition record and its contracts
+verify_execution::ownership_is_kept_and_health_never_improves
+verify_execution::a_guest_runs_only_on_established_resources_after_scrubbing
+verify_execution::refusals_change_nothing_and_containment_is_final
+verify_execution::structures_are_conserved_and_epochs_grow_by_one_on_a_start
+verify_execution::a_failure_is_local_only_where_containment_is_established
+verify_contracts::mechanisms_follow_authority_and_resource_health
+verify_contracts::containment_is_never_promoted
+verify_contracts::every_placement_is_sound
+verify_contracts::only_current_and_newer_observations_are_accepted

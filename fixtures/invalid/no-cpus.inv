@@ -1,0 +1,10 @@
+# expect E_CPUS_MISSING
+# Synthetic. Describes no real machine.
+openpar-inventory 2
+platform synthetic-single
+granule 4096
+smt off
+node 0
+memory 0x0 0x80000000 node 0
+reserved 0x0 0x200000 firmware
+pci complete

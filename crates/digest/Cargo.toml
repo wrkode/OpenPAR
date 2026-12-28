@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "openpar-digest"
+version = "0.0.3"
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "SHA-256 for naming content in OpenPAR. Not for use with keys."

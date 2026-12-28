@@ -1,0 +1,13 @@
+# Refused entries: the partition's own state stays local; the monitor's state
+# or an unknown cause reaches the platform.
+partitions 2
+start A
+answer A
+start B
+answer B
+entry-own A
+show
+recover A
+answer A
+entry-monitor B
+show

@@ -1,0 +1,11 @@
+# An interrupted start never leaves the partition running.
+record processors=1 structures=1
+request boot plan => accepted
+step => accepted
+interrupt known => failed:partitionlocal state=stopped free=1
+step => refused:nooperation
+request restart restart => accepted state=starting epoch=2
+request restart restart => refused:busy
+step => accepted
+step => accepted
+interrupt unknown => failed:unknowncontainment state=contained health=P,P,P,P free=0

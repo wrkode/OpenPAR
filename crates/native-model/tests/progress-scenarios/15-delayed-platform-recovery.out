@@ -1,0 +1,26 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+fault unknown none
+  -> done; escalated to platform (unknown); failed A; failed B
+observe-platform 11 yes
+  -> done
+prepare first recover-platform
+  (prepared, not sent)
+fault monitor none
+  -> done; escalated to platform (monitor-integrity); failed A; failed B
+deliver first
+  -> refused wrong-evidence
+observe-platform 12 yes
+  -> done
+recover-platform failure=1 evidence=11
+  -> refused wrong-evidence
+recover-platform
+  -> accepted; platform guarantees restored
+show
+  A failed guest=stopped op=- version=4 epoch=1 progress=0 uncertain=- memory=image
+  B failed guest=stopped op=- version=2 epoch=0 progress=0 uncertain=- memory=clear
+  platform=ok failure-epoch=2 evidence=12 fresh=yes endpoint=up clock=0

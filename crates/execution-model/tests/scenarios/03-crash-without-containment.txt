@@ -1,0 +1,10 @@
+# Containment not established: never partition-local; escalated, resources
+# pending revalidation, structures kept, nothing accepted afterwards.
+record processors=1 structures=1
+request boot plan => accepted
+step => accepted
+step => accepted
+step => accepted state=running
+exit triple-fault uncontained => failed:unknowncontainment state=contained free=0 health=P,P,P,P
+request crash recovery => refused:contained state=contained
+request restart restart => refused:contained

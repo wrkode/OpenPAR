@@ -1,0 +1,39 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+start B
+  -> accepted
+answer B
+  -> done
+  -> done; completed start B
+crash A
+  -> done; failed A
+recover A
+  -> accepted
+done A
+  -> done
+done A
+  -> done
+fault A devices
+  -> done; interrupted recover A; failed A
+show
+  A failed guest=stopped op=- version=5 epoch=1 progress=0 uncertain=devices memory=image
+  B running guest=may-run op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0
+recover A
+  -> accepted
+done A
+  -> done
+done A
+  -> done
+done A
+  -> done
+done A fail
+  -> done; step-failed recover A at observe; quarantined A
+show
+  A quarantined guest=stopped op=- version=7 epoch=1 progress=0 uncertain=cores+memory+devices memory=clear
+  B running guest=may-run op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0

@@ -1,0 +1,33 @@
+partitions 4
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+start B
+  -> accepted
+answer B
+  -> done
+  -> done; completed start B
+start C
+  -> accepted
+answer C
+  -> done
+  -> done; completed start C
+start D
+  -> accepted
+answer D
+  -> done
+  -> done; completed start D
+fault A devices
+  -> done; failed A
+fault C memory
+  -> done; failed C
+crash D
+  -> done; failed D
+show
+  A failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=devices memory=image
+  B running guest=may-run op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  C failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=memory memory=image
+  D failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0

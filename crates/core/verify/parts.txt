@@ -1,0 +1,31 @@
+# Kani harnesses by CI job. Every harness of crates/core/verify is named here
+# exactly once; tools/ci/kani-parts.py checks that and makes the CI matrix.
+# Cut by the seconds that each took on a hosted runner, so
+# that the parts end close together. Parts marked (workstation) do not fit a
+# hosted runner and run with tools/verify.sh workstation instead.
+#
+# part ownership-preserved (workstation): needs more than the 8 GB of a hosted
+# runner; about 6 min and 10-11 GB on a development machine. Kept beside its two
+# halves, see docs/verification/overview.md
+verify_ownership::ownership_is_preserved
+# part ownership-cores (workstation): as ownership-preserved, about 5 min
+verify_ownership::ownership_cores_are_exclusive
+# part long: about 530 s
+verify_ownership::exhausted_ownership_never_passes
+verify_ownership::two_holders_match_the_definition
+verify_extent::free_ignores_the_order_of_blockers
+# part rest: about 250 s, and about 280 s for the bytes half
+verify_ownership::ownership_bytes_are_exclusive
+verify_extent::free_keeps_exactly_the_unblocked_bytes
+verify_budget::exhausted_validation_never_succeeds
+verify_extent::touched_is_exact
+verify_extent::nearby_misses_nothing
+verify_extent::merging_memory_keeps_every_byte
+verify_extent::overlap_is_the_intersection
+verify_budget::an_exhausted_meter_never_passes
+verify_extent::disjoint_is_the_definition
+verify_budget::take_is_monotonic
+verify_extent::half_open
+verify_extent::valid_extents
+verify_budget::work_adds_up
+verify_budget::a_failure_is_final

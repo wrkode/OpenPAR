@@ -1,0 +1,19 @@
+# A recovery cut short by a fault in A's scope, then by a crash report failing
+# a step: quarantined.
+partitions 2
+start A
+answer A
+start B
+answer B
+crash A
+recover A
+done A
+done A
+fault A devices
+show
+recover A
+done A
+done A
+done A
+done A fail
+show

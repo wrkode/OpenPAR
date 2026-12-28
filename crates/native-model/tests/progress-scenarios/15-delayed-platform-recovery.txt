@@ -1,0 +1,17 @@
+# A platform recovery is authorized after a first escalation, on a
+# post-failure observation; before it arrives, the platform fails again. The
+# delayed authorization names the earlier failure and the earlier
+# observation: it is refused. A new observation and a new authorization are
+# needed.
+partitions 2
+start A
+answer A
+fault unknown none
+observe-platform 11 yes
+prepare first recover-platform
+fault monitor none
+deliver first
+observe-platform 12 yes
+recover-platform failure=1 evidence=11
+recover-platform
+show

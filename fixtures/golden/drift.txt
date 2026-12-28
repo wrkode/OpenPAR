@@ -1,0 +1,6 @@
+Rejected: E_INVENTORY_DRIFT planned=sha256:341e7687966f8c9fe921ebad1ac74e99e94ba47ebdeb4b4c971fc07f3e29f30f found=sha256:86bf4c468f7d69a777fe174b85d6e2ae061063442f3b7333fbf94148b3af3f66
+  The machine is not described as it was when the plan was made. The plan has to be resolved again.
+Rejected: E_DOMAIN_SPLIT holder=partition:1 resource=device:0000:03:00.0 kind=dma other=device:0000:01:00.0 owner=unassigned
+  [UnsatisfiableConstraints] The two resources depend on each other but do not have the same owner.
+Rejected: E_DEVICE_UNKNOWN holder=partition:2 device=0000:04:00.0
+  [InvalidRequest] The claimed device does not exist in the inventory.

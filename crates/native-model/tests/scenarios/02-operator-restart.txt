@@ -1,0 +1,13 @@
+# An operator restarts A: the guest runs until its processors stop, memory is
+# cleared and the image loaded again, and B advances on every tick.
+partitions 2
+start A
+start B
+tick 3
+write A 41
+show
+restart A
+tick 1
+show
+tick 5
+show

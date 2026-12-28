@@ -1,0 +1,12 @@
+# Partition 1 does not fit in one extent.
+openpar-intent 2
+monitor dedicated
+claim monitor core-count 1
+claim monitor memory-size 0x1000000
+claim monitor locality any
+claim partition:1 core-count 3
+claim partition:1 memory-size 0xe0000000
+claim partition:1 locality any
+claim partition:2 core-count 3
+claim partition:2 memory-size 0x20000000
+claim partition:2 locality any

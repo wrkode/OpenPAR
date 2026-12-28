@@ -1,0 +1,27 @@
+partitions 2
+start A
+  -> accepted
+start B
+  -> accepted
+tick 3
+  -> done; completed start A; completed start B
+restart A
+  -> accepted
+again
+  -> repeated, nothing done
+tick 6
+  -> done; completed restart A
+again
+  -> repeated, nothing done
+restart A nonce=3
+  -> refused replayed
+restart A nonce=4 version=0
+  -> refused stale
+restart A
+  -> accepted
+tick 6
+  -> done; completed restart A
+show
+  A running guest=runs op=- version=6 epoch=3 progress=4 uncertain=- memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=12 uncertain=- memory=image
+  platform=ok endpoint=up tick=15

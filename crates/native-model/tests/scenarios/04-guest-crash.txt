@@ -1,0 +1,15 @@
+# A's guest crashes. A is failed; only recovery returns it. B never notices.
+partitions 2
+start A
+start B
+tick 3
+crash A
+start A
+restart A
+show
+recover A
+tick 7
+show
+# An entry failure is a monitor defect, contained in the partition.
+entry-failed A
+show

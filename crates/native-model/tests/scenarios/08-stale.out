@@ -1,0 +1,26 @@
+partitions 2
+start A
+  -> accepted
+start B
+  -> accepted
+tick 3
+  -> done; completed start A; completed start B
+restart A until=+0
+  -> accepted
+tick 1
+again
+  -> refused expired
+restart A plan=other
+  -> refused wrong-binding
+restart A boot=other
+  -> refused wrong-binding
+restart C
+  -> refused unknown-partition
+crash A
+  -> done; interrupted restart A; failed A
+recover A version=4
+  -> accepted
+show
+  A failed guest=stopped op=recover next revalidate version=5 epoch=1 progress=1 uncertain=- memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=1 uncertain=- memory=image
+  platform=ok endpoint=up tick=4

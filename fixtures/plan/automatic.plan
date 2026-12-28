@@ -1,0 +1,14 @@
+# Counts and sizes instead of exact placement. The monitor shares partition
+# cores, and one core is held back on purpose.
+openpar-intent 2
+monitor resident
+claim monitor memory-size 0x4000000
+claim monitor locality any
+claim partition:1 core-count 2
+claim partition:1 memory-size 0x20000000
+claim partition:1 locality single-node
+claim partition:2 core-count 2
+claim partition:2 memory-size 0x20000000
+claim partition:2 locality single-node
+claim held:1 core-count 1
+claim held:1 locality any

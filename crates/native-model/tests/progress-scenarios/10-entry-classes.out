@@ -1,0 +1,32 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+start B
+  -> accepted
+answer B
+  -> done
+  -> done; completed start B
+entry-own A
+  -> done; monitor-defect-contained-in A; failed A
+show
+  A failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=- memory=image
+  B running guest=may-run op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0
+recover A
+  -> accepted
+answer A
+  -> done
+  -> done
+  -> done
+  -> done
+  -> done
+  -> done; completed recover A
+entry-monitor B
+  -> done; escalated to platform (monitor-integrity); failed A; failed B
+show
+  A failed guest=stopped op=- version=6 epoch=2 progress=0 uncertain=- memory=image
+  B failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=- memory=image
+  platform=lost failure-epoch=1 evidence=- fresh=yes endpoint=up clock=0

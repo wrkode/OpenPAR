@@ -1,0 +1,11 @@
+# Failures whose reach is not known, or reaches the monitor or the platform:
+# every partition stops. Unknown containment is never treated as local.
+partitions 3
+start A
+answer A
+start B
+answer B
+start C
+answer C
+fault unknown none
+show

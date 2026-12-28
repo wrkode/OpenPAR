@@ -1,0 +1,14 @@
+platform=synthetic-smt
+monitor=resident
+monitor cores=none memory=[0x40100000,0x44100000) devices=none
+partition:1 cores=0-1 memory=[0x100000,0x20100000) devices=none
+partition:2 cores=2-3 memory=[0x20100000,0x40100000) devices=none
+held:1 cores=4 memory=none devices=none
+unassigned cores=5-7 memory=[0x44100000,0x400000000)@0 devices=none
+account cores total=8 monitor=0 partitions=4 held=1 unassigned=3
+account bytes total=0x400000000 reserved=0x100000 monitor=0x4000000 partitions=0x40000000 held=0x0 unassigned=0x3bbf00000
+account devices total=0 monitor=0 partitions=0 held=0 unassigned=0
+identity inventory sha256:5134f4602d247173d698c259b4cb6bf7abe9608b2ca0566f182c15031d42d974
+identity intent sha256:534f1dee581e0b80dc4c644bbc4c1f8c8d36bb84a8823b5fb29f233a89a34420
+identity plan sha256:3ad1e4eb3ec9f45830cc3913ceeeb8cae4fc4e66d984caad6159c2862c5a4db4
+Simulation passed. No hardware changes. Runtime capabilities not evaluated.

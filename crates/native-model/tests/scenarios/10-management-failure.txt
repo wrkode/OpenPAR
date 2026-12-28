@@ -1,0 +1,21 @@
+# The management endpoint goes down while A restarts: the restart ends, B and
+# C keep running, nothing new is accepted. C relays requests and fails; the
+# console still works, and C never had authority of its own.
+partitions 3
+start A
+start B
+start C
+tick 3
+restart A
+tick 2
+endpoint down
+stop B
+tick 4
+show
+endpoint up
+crash C
+stop A via=C
+tick 3
+restart B via=A
+tick 6
+show

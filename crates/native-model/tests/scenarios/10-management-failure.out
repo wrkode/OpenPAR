@@ -1,0 +1,40 @@
+partitions 3
+start A
+  -> accepted
+start B
+  -> accepted
+start C
+  -> accepted
+tick 3
+  -> done; completed start A; completed start B; completed start C
+restart A
+  -> accepted
+tick 2
+endpoint down
+  -> done
+stop B
+  -> refused no-endpoint
+tick 4
+  -> done; completed restart A
+show
+  A running guest=runs op=- version=4 epoch=2 progress=2 uncertain=- memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=6 uncertain=- memory=image
+  C running guest=runs op=- version=2 epoch=1 progress=6 uncertain=- memory=image
+  platform=ok endpoint=down tick=9
+endpoint up
+  -> done
+crash C
+  -> done; failed C
+stop A via=C
+  -> accepted
+tick 3
+  -> done; completed stop A
+restart B via=A
+  -> accepted
+tick 6
+  -> done; completed restart B
+show
+  A stopped guest=stopped op=- version=6 epoch=2 progress=4 uncertain=- memory=image
+  B running guest=runs op=- version=4 epoch=2 progress=11 uncertain=- memory=image
+  C failed guest=stopped op=- version=3 epoch=1 progress=6 uncertain=- memory=image
+  platform=ok endpoint=up tick=18

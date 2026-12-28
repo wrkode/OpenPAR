@@ -1,0 +1,8 @@
+openpar-experimental-bootstrap 1
+purpose emulation-only
+admission none
+environment qemu-ovmf
+plan 45bc75329f882f6045e4ec2677620780212e1979d7ca97d6a87ab41f5d898bf2
+inventory 3684d53764dc1c617455647548f41d3de1850ebb79bc35360c0885797f6e95eb
+sequencer 1
+monitor c9999a5ae1aace5660861c92db7a0f129717f7788404d8664ae1bef63fd2379a inert

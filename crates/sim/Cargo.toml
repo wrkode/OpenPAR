@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "openpar-sim"
+version = "0.0.3"
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Model of a partition runtime, for simulated admission in OpenPAR."
+
+[dependencies]
+openpar-core = { path = "../core" }
+
+[dev-dependencies]
+openpar-plan = { path = "../plan" }

@@ -1,0 +1,286 @@
+# SPDX-License-Identifier: Apache-2.0
+# Everything, started by hand. The faults take several processor hours, so they
+# are not part of the normal loop. Results are in the logs. Nothing is uploaded.
+name: full verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+  # What the parts below cover, decided once: every fault in exactly one of
+  # the fault parts, every Kani harness in exactly one Kani part.
+  plan:
+    name: parts cover every fault and harness
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      kani: ${{ steps.kani.outputs.parts }}
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every fault in exactly one part
+        run: |
+          total=0
+          for part in $(seq 1 12); do
+            n=$(python3 -I tools/faults/run.py "$RUNNER_TEMP/list$part" --revision HEAD --part "$part/12" --list |
+              grep -c '^ *[0-9]\+ ')
+            echo "part $part: $n faults"
+            total=$((total + n))
+          done
+          all=$(python3 -I -c 'import sys; sys.path.insert(0, "tools/faults"); import faults; print(len(faults.FAULTS))')
+          echo "together $total of $all"
+          test "$total" = "$all"
+      - name: Every Kani harness in exactly one part
+        id: kani
+        run: |
+          python3 -I tools/ci/kani-parts.py --check
+          echo "parts=$(python3 -I tools/ci/kani-parts.py)" >> "$GITHUB_OUTPUT"
+          # Not run here, and still owed: this run alone is not a complete
+          # verification without a workstation result for the same core.
+          echo "::warning::Kani harnesses left to tools/verify.sh workstation: $(python3 -I tools/ci/kani-parts.py --workstation | tr '\n' ' ')"
+  # Twelve parts, cut by the seconds that each fault took before
+  # (tools/faults/times.txt). Each worker builds the unchanged sources once and
+  # starts every fault from a fresh copy of that build; see tools/faults/run.py.
+  faults:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    name: faults, part ${{ matrix.part }} of 12
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - *checkout
+      - name: Install the compiler
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - name: Put each fault in and see whether a test notices
+        env:
+          PART: ${{ matrix.part }}
+        run: python3 tools/faults/run.py "$RUNNER_TEMP" --part "$PART/12" --jobs 2 --times "$RUNNER_TEMP/times.txt"
+      - name: Seconds per fault, for tools/faults/times.txt
+        if: always()
+        run: cat "$RUNNER_TEMP/times.txt" 2>/dev/null || true
+  # Bounded verification of selected core functions. Kani brings its own
+  # nightly compiler, which builds the harnesses only; the minimum supported
+  # version of every program stays 1.85.0. Both versions are pinned here. The
+  # parts come from crates/*/verify/parts.txt (the core and the models), by
+  # the plan job, each with the directory it runs in; each names
+  # its harnesses exactly, and every one has to be verified.
+  kani:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.kani) }}
+    name: Kani, ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      KANI_VERSION: 0.68.0
+      HARNESSES: ${{ matrix.harnesses }}
+      COUNT: ${{ matrix.count }}
+    steps:
+      - *checkout
+      - name: Install Kani
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo +stable install --locked "kani-verifier@$KANI_VERSION"
+          cargo kani setup
+          cargo kani --version
+      - name: Check every harness of this part
+        working-directory: ${{ matrix.dir }}
+        run: |
+          set -o pipefail
+          args=""
+          for h in $HARNESSES; do args="$args --harness $h"; done
+          # Memory is sampled into the log, so that a job that is ended from
+          # outside can be told apart from a failed proof.
+          ../../tools/ci/resources.sh sample "$RUNNER_TEMP/samples.txt" &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          # shellcheck disable=SC2086
+          cargo kani --output-format terse --exact $args 2>&1 | tee "$RUNNER_TEMP/kani.log"
+          # Every harness of the part ran, and every one was verified.
+          grep -x "Complete - $COUNT successfully verified harnesses, 0 failures, $COUNT total." "$RUNNER_TEMP/kani.log"
+          # Kani counts a harness verified even if a kani::cover! was never
+          # satisfied; that would make a proof vacuous. Every cover must hold.
+          python3 -I ../../tools/ci/kani-covers.py "$RUNNER_TEMP/kani.log"
+      - name: Memory of the Kani run
+        if: always()
+        run: tools/ci/resources.sh after "$RUNNER_TEMP/samples.txt"
+  timing:
+    name: timing, for information
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - name: Time normalization, search and validation
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo +stable run --release --locked -p openpar-plan --example bench 40
+      - name: Time, memory and stack of what is not metered
+        run: |
+          cargo +stable build --release --locked -p openparctl
+          python3 tools/bench/frontend.py target/release/openparctl "$RUNNER_TEMP/bench" 20
+  # The probe from the same sources and compiler on two hosts of different
+  # architecture. Only the digests pass between the jobs. macOS runners cost
+  # more, so this is here and not in the normal loop.
+  probe-linux:
+    name: reproducible probe, Linux x86-64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      sum: ${{ steps.build.outputs.sum }}
+      stage: ${{ steps.stage.outputs.default }}
+      stagex: ${{ steps.stage.outputs.experiments }}
+      monitor: ${{ steps.monitor.outputs.default }}
+      monitorx: ${{ steps.monitor.outputs.experiments }}
+    steps:
+      - *checkout
+      - name: Install the pinned compiler
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal --target x86_64-unknown-uefi --target x86_64-unknown-none
+          uname -srm
+      - name: Build in two directories
+        id: build
+        run: |
+          first=$(tools/probe-build.sh 1.85.0)
+          copy="$RUNNER_TEMP/elsewhere"
+          mkdir -p "$copy"
+          git ls-files -z | xargs -0 tar cf - | (cd "$copy" && tar xf -)
+          second=$(cd "$copy" && tools/probe-build.sh 1.85.0)
+          echo "here:      $first"
+          echo "elsewhere: $second"
+          test "$first" = "$second"
+          echo "sum=${first##* }" >> "$GITHUB_OUTPUT"
+      # The boot stage, both builds, the same way; distinct identities.
+      - name: Boot stage in two directories
+        id: stage
+        run: |
+          copy="$RUNNER_TEMP/elsewhere"
+          for features in default emulation-experiments; do
+            arg=$features key=experiments
+            [ "$arg" = default ] && arg= key=default
+            first=$(tools/boot-stage-build.sh 1.85.0 $arg)
+            second=$(cd "$copy" && tools/boot-stage-build.sh 1.85.0 $arg)
+            echo "$features here:      $first"
+            echo "$features elsewhere: $second"
+            test "$first" = "$second"
+            echo "${key}=${first##* }" >> "$GITHUB_OUTPUT"
+          done
+      # The monitor, both builds, the same way.
+      - name: Monitor in two directories
+        id: monitor
+        run: |
+          copy="$RUNNER_TEMP/elsewhere"
+          for features in default emulation-experiments; do
+            arg=$features key=experiments
+            [ "$arg" = default ] && arg= key=default
+            first=$(tools/monitor-build.sh 1.85.0 $arg)
+            second=$(cd "$copy" && tools/monitor-build.sh 1.85.0 $arg)
+            echo "$features here:      $first"
+            echo "$features elsewhere: $second"
+            test "$first" = "$second"
+            echo "${key}=${first##* }" >> "$GITHUB_OUTPUT"
+          done
+  probe-macos:
+    name: reproducible probe, macOS ARM64
+    runs-on: macos-15
+    timeout-minutes: 20
+    outputs:
+      sum: ${{ steps.build.outputs.sum }}
+      stage: ${{ steps.stage.outputs.default }}
+      stagex: ${{ steps.stage.outputs.experiments }}
+      monitor: ${{ steps.monitor.outputs.default }}
+      monitorx: ${{ steps.monitor.outputs.experiments }}
+    steps:
+      - *checkout
+      - name: Install the pinned compiler
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal --target x86_64-unknown-uefi --target x86_64-unknown-none
+          uname -srm
+      - name: Build in two directories
+        id: build
+        run: |
+          first=$(tools/probe-build.sh 1.85.0)
+          copy="$RUNNER_TEMP/elsewhere"
+          mkdir -p "$copy"
+          git ls-files -z | xargs -0 tar cf - | (cd "$copy" && tar xf -)
+          second=$(cd "$copy" && tools/probe-build.sh 1.85.0)
+          echo "here:      $first"
+          echo "elsewhere: $second"
+          test "$first" = "$second"
+          echo "sum=${first##* }" >> "$GITHUB_OUTPUT"
+      # The boot stage, both builds, the same way; distinct identities.
+      - name: Boot stage in two directories
+        id: stage
+        run: |
+          copy="$RUNNER_TEMP/elsewhere"
+          for features in default emulation-experiments; do
+            arg=$features key=experiments
+            [ "$arg" = default ] && arg= key=default
+            first=$(tools/boot-stage-build.sh 1.85.0 $arg)
+            second=$(cd "$copy" && tools/boot-stage-build.sh 1.85.0 $arg)
+            echo "$features here:      $first"
+            echo "$features elsewhere: $second"
+            test "$first" = "$second"
+            echo "${key}=${first##* }" >> "$GITHUB_OUTPUT"
+          done
+      # The monitor, both builds, the same way.
+      - name: Monitor in two directories
+        id: monitor
+        run: |
+          copy="$RUNNER_TEMP/elsewhere"
+          for features in default emulation-experiments; do
+            arg=$features key=experiments
+            [ "$arg" = default ] && arg= key=default
+            first=$(tools/monitor-build.sh 1.85.0 $arg)
+            second=$(cd "$copy" && tools/monitor-build.sh 1.85.0 $arg)
+            echo "$features here:      $first"
+            echo "$features elsewhere: $second"
+            test "$first" = "$second"
+            echo "${key}=${first##* }" >> "$GITHUB_OUTPUT"
+          done
+  probe-compare:
+    name: same probe, boot stage and monitor on both hosts
+    needs: [probe-linux, probe-macos]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Compare the digests
+        env:
+          LINUX: ${{ needs.probe-linux.outputs.sum }}
+          MACOS: ${{ needs.probe-macos.outputs.sum }}
+          STAGE_LINUX: ${{ needs.probe-linux.outputs.stage }}
+          STAGE_MACOS: ${{ needs.probe-macos.outputs.stage }}
+          STAGEX_LINUX: ${{ needs.probe-linux.outputs.stagex }}
+          STAGEX_MACOS: ${{ needs.probe-macos.outputs.stagex }}
+          MON_LINUX: ${{ needs.probe-linux.outputs.monitor }}
+          MON_MACOS: ${{ needs.probe-macos.outputs.monitor }}
+          MONX_LINUX: ${{ needs.probe-linux.outputs.monitorx }}
+          MONX_MACOS: ${{ needs.probe-macos.outputs.monitorx }}
+        run: |
+          echo "probe Linux x86-64: $LINUX"
+          echo "probe macOS ARM64:  $MACOS"
+          test -n "$LINUX" && test "$LINUX" = "$MACOS"
+          echo "boot stage, default, Linux x86-64: $STAGE_LINUX"
+          echo "boot stage, default, macOS ARM64:  $STAGE_MACOS"
+          test -n "$STAGE_LINUX" && test "$STAGE_LINUX" = "$STAGE_MACOS"
+          echo "boot stage, emulation-experiments, Linux x86-64: $STAGEX_LINUX"
+          echo "boot stage, emulation-experiments, macOS ARM64:  $STAGEX_MACOS"
+          test -n "$STAGEX_LINUX" && test "$STAGEX_LINUX" = "$STAGEX_MACOS"
+          test "$STAGE_LINUX" != "$STAGEX_LINUX"
+          echo "monitor, default, Linux x86-64: $MON_LINUX"
+          echo "monitor, default, macOS ARM64:  $MON_MACOS"
+          test -n "$MON_LINUX" && test "$MON_LINUX" = "$MON_MACOS"
+          echo "monitor, emulation-experiments, Linux x86-64: $MONX_LINUX"
+          echo "monitor, emulation-experiments, macOS ARM64:  $MONX_MACOS"
+          test -n "$MONX_LINUX" && test "$MONX_LINUX" = "$MONX_MACOS"
+          test "$MON_LINUX" != "$MONX_LINUX"

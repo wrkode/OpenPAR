@@ -1,0 +1,58 @@
+partitions 2
+start A
+  -> accepted
+start B
+  -> accepted
+tick 3
+  -> done; completed start A; completed start B
+restart A
+  -> accepted
+tick 1
+fail A
+  -> done; step-failed restart A at quiesce; failed A
+show
+  A failed guest=stopped op=- version=4 epoch=1 progress=1 uncertain=cores memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=1 uncertain=- memory=image
+  platform=ok endpoint=up tick=4
+recover A
+  -> accepted
+tick 7
+  -> done; completed recover A
+restart A
+  -> accepted
+tick 2
+fault A devices
+  -> done; interrupted restart A; failed A
+show
+  A failed guest=stopped op=- version=8 epoch=2 progress=3 uncertain=devices memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=10 uncertain=- memory=image
+  platform=ok endpoint=up tick=13
+recover A
+  -> accepted
+tick 7
+  -> done; completed recover A
+stop A
+  -> accepted
+tick 1
+crash A
+  -> done; interrupted stop A; failed A
+recover A
+  -> accepted
+tick 7
+  -> done; completed recover A
+live A no
+  -> done
+restart A
+  -> accepted
+tick 1
+  -> done; refused-at-execution restart A
+live A yes
+  -> done
+restart A
+  -> accepted
+fail A
+  -> done; refused-at-execution restart A
+show
+  A running guest=runs op=- version=18 epoch=4 progress=5 uncertain=- memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=26 uncertain=- memory=image
+  platform=ok endpoint=up tick=29

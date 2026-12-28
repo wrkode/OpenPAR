@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "openpar-plan"
+version = "0.0.3"
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Planner and content identities of OpenPAR."
+
+[dependencies]
+openpar-core = { path = "../core" }
+openpar-digest = { path = "../digest" }

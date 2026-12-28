@@ -1,0 +1,16 @@
+# Containment that intentionally names the partition, not the instance: it
+# stops whichever instance occupies A when it arrives. It recovers nothing.
+partitions 2
+start A
+answer A
+start B
+answer B
+prepare any contain-partition A
+restart A
+answer A
+deliver any
+show
+restart A
+recover A
+answer A
+show

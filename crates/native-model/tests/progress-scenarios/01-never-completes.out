@@ -1,0 +1,26 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+start B
+  -> accepted
+answer B
+  -> done
+  -> done; completed start B
+restart A
+  -> accepted
+run B 3
+clock 4
+show
+  A running guest=may-run op=restart#1 awaits quiesce until 4 version=3 epoch=1 progress=0 uncertain=- memory=image
+  B running guest=may-run op=- version=2 epoch=1 progress=3 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=4
+clock 1
+  -> done; timed-out restart A at quiesce; failed A
+run B 2
+show
+  A failed guest=stopped op=- version=4 epoch=1 progress=0 uncertain=cores+memory memory=image
+  B running guest=may-run op=- version=2 epoch=1 progress=5 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=5

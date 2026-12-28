@@ -1,0 +1,14 @@
+# A node for each partition, and no shared failure domain.
+openpar-intent 2
+monitor dedicated
+claim monitor core-count 1
+claim monitor memory-size 0x1000000
+claim monitor locality node 0
+claim partition:1 core-count 20
+claim partition:1 memory-size 0x800000000
+claim partition:1 device 0000:03:00.0
+claim partition:1 locality node 0
+claim partition:2 core-count 20
+claim partition:2 memory-size 0x800000000
+claim partition:2 device 0000:84:00.0
+claim partition:2 locality node 1

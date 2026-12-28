@@ -1,0 +1,34 @@
+openpar-policy 2
+rules sha256:3d0b5f00cdcf228b90a5023304b7d29c568cf8924d8c59df7123380028be1514
+stage simulation
+accepts simulated
+accepts hardware-observed
+trusts laboratory authenticated
+trusts model direct
+boundary dma inferred
+boundary interrupt inferred
+boundary reset inferred
+partition-needs exclusive-cpu
+partition-needs private-memory
+platform-with-devices-needs dma-remapping
+device-needs dma-remapping
+platform-with-devices-needs interrupt-remapping
+device-needs interrupt-remapping
+device-needs device-reset-containment
+assumed-conditions accepted
+openpar-policy 2
+rules sha256:3d0b5f00cdcf228b90a5023304b7d29c568cf8924d8c59df7123380028be1514
+stage hardware
+accepts hardware-observed
+trusts laboratory authenticated
+boundary dma reported
+boundary interrupt reported
+boundary reset observed
+partition-needs exclusive-cpu
+partition-needs private-memory
+platform-with-devices-needs dma-remapping
+device-needs dma-remapping
+platform-with-devices-needs interrupt-remapping
+device-needs interrupt-remapping
+device-needs device-reset-containment
+assumed-conditions refused

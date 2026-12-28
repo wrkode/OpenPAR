@@ -1,0 +1,32 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+start B
+  -> accepted
+answer B
+  -> done
+  -> done; completed start B
+restart A
+  -> accepted
+done A
+  -> done
+endpoint down
+  -> done
+stop B
+  -> refused no-endpoint
+answer A
+  -> done
+  -> done
+  -> done
+  -> done; completed restart A
+contain A
+  -> refused no-endpoint
+endpoint up
+  -> done
+show
+  A running guest=may-run op=- version=4 epoch=2 progress=0 uncertain=- memory=image
+  B running guest=may-run op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0

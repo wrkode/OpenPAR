@@ -1,0 +1,7 @@
+# A never consumes a resource pending revalidation or quarantined; B is
+# decided for a crash with uncertain resources, but not executed; a
+# quarantined resource needs C.
+record processors=1 structures=1 health=E,Q,E,E
+request boot plan => refused:decided:quarantined state=defined
+record processors=1 structures=1 health=E,P,E,E
+request boot plan => refused:decided:notestablished state=defined

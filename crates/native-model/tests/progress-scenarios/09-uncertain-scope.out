@@ -1,0 +1,23 @@
+partitions 3
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+start B
+  -> accepted
+answer B
+  -> done
+  -> done; completed start B
+start C
+  -> accepted
+answer C
+  -> done
+  -> done; completed start C
+fault unknown none
+  -> done; escalated to platform (unknown); failed A; failed B; failed C
+show
+  A failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=- memory=image
+  B failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=- memory=image
+  C failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=- memory=image
+  platform=lost failure-epoch=1 evidence=- fresh=yes endpoint=up clock=0

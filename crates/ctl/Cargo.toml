@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "openparctl"
+version = "0.0.3"
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Command-line tool of OpenPAR: inventories, plans, admission for simulation, comparison."
+
+[dependencies]
+openpar-core = { path = "../core" }
+openpar-digest = { path = "../digest" }
+openpar-plan = { path = "../plan" }
+openpar-sim = { path = "../sim" }
+openpar-capture = { path = "../capture" }

@@ -1,0 +1,23 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+restart A
+  -> accepted
+done A
+  -> done
+done A dup
+  -> ignored; duplicate-report A
+done A early
+  -> ignored; early-report A
+answer A
+  -> done
+  -> done
+  -> done
+  -> done; completed restart A
+show
+  A running guest=may-run op=- version=4 epoch=2 progress=0 uncertain=- memory=image
+  B stopped guest=stopped op=- version=0 epoch=0 progress=0 uncertain=- memory=clear
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0

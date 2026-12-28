@@ -1,0 +1,75 @@
+platform=synthetic-server
+processors=12 cores=10 kinds=efficiency:8,performance:2 nodes=1 segments=1
+available-memory=0x3f1f9f000 largest-extent=0x380000000
+device-list=complete endpoints=6 bridges=2
+dependency dma inferred=0 reported=6 observed=0 unisolated=0 unknown=0
+dependency interrupt inferred=0 reported=2 observed=0 unisolated=0 unknown=4
+dependency reset inferred=4 reported=0 observed=0 unisolated=0 unknown=2
+dependency power inferred=0 reported=0 observed=0 unisolated=0 unknown=17
+dependency failure inferred=0 reported=0 observed=0 unisolated=0 unknown=17
+cache level=1 kind=data count=10
+cache level=2 kind=unified count=4
+cache level=3 kind=unified count=1
+feature checked-processors yes
+feature checked-segments yes
+feature ept yes
+feature interrupt-remapping yes
+feature vmx yes
+feature vt-d yes
+device 0000:00:02.0 class 030000 cannot be assigned: interrupt boundary of 0000:00:02.0 is unknown
+device 0000:00:14.0 class 0c0330 cannot be assigned: interrupt boundary of 0000:00:14.0 is unknown
+device 0000:00:1f.3 class 040300 cannot be assigned: interrupt boundary of 0000:00:1f.3 is unknown
+device 0000:00:1f.6 class 020000 cannot be assigned: interrupt boundary of 0000:00:1f.6 is unknown
+device 0000:01:00.0 class 010802 can have its own owner
+device 0000:02:00.0 class 028000 can have its own owner
+runtime example-runtime@r1/static
+processors 12: within 60
+segments 1: within 1
+needs vmx: present
+needs ept: present
+needs vt-d: present
+needs interrupt-remapping: present
+capability exclusive-cpu: claimed if dedicated-processors
+capability private-memory: claimed if disjoint-ranges, setup-verified, tested-configuration
+capability dma-remapping: unknown
+capability interrupt-remapping: unknown
+capability independent-launch: not supported
+capability independent-shutdown: claimed if peer-running
+capability operator-relaunch: not supported
+capability guest-reboot: not supported
+capability fault-containment: claimed if peer-running
+capability device-reset-containment: not supported
+capability host-independence: claimed if no-management-guest
+summary openpar-model: compatible: the inventory is consistent and does not block every plan
+summary firmware-inventory: device-list=complete firmware-comparison processors=agrees segments=agrees memory=not-compared
+summary runtime example-runtime@r1/static representation: yes, every platform feature that it needs is present
+summary runtime example-runtime@r1/static limits: within the limits that the profile states
+summary runtime example-runtime@r1/static capabilities: claimed=0 claimed-with-conditions=5 not-supported=4 unknown=2
+summary runtime example-runtime@r1/static applies-to-this-machine: the platform labels match, which only the operator states
+summary runtime example-runtime@r1/static evidence: insufficient, observations source-reviewed=11, of them on this machine's hardware 0; the inventory is not authenticated
+summary runtime example-runtime@r1/static qualifies-this-machine: no. This is about the runtime, not about OpenPAR
+summary unknown: boundary interrupt=4, boundary reset=2, boundary power=17, boundary failure=17
+summary unverified: every row: the inventory is a file and nothing authenticates it; runtime claims=5
+summary needs-physical-qualification: dma=6 device boundaries not observed; interrupt=2 device boundaries not observed; reset=4 device boundaries not observed; any runtime on this machine; any separation claim
+This report repeats what the inventory says. It qualifies nothing. An advertised reset is not an observed one.
+layers processors=complete offline=0 problems=0
+layers facts observed=3 declared=0 derived=3
+layers hardware-advertisement observed=2 declared=0
+layers firmware-description observed=1 declared=0
+layers discovery-environment observed=0 declared=0
+layers runtime-observation observed=0 declared=0
+layers physically-qualified observed=0 declared=0
+layers discovery-settings known=0 of 11
+need dma-remapping hardware-advertisement: not-observed
+need dma-remapping firmware-description: supports
+need dma-remapping runtime-observation: not-observed
+need dma-remapping physically-qualified: unavailable, needs an authenticated record, which nothing can make
+need interrupt-remapping hardware-advertisement: not-observed
+need interrupt-remapping firmware-description: not-observed
+need interrupt-remapping runtime-observation: not-observed
+need interrupt-remapping physically-qualified: unavailable, needs an authenticated record, which nothing can make
+need device-reset-containment hardware-advertisement: not-observed
+need device-reset-containment physically-qualified: unavailable, needs an authenticated record, which nothing can make
+qualified-for-hardware dma-remapping: no
+qualified-for-hardware interrupt-remapping: no
+qualified-for-hardware device-reset-containment: no

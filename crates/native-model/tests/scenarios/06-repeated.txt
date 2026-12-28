@@ -1,0 +1,15 @@
+# The same authorization twice, then after the operation ended, then an older
+# number. Each is used once.
+partitions 2
+start A
+start B
+tick 3
+restart A
+again
+tick 6
+again
+restart A nonce=3
+restart A nonce=4 version=0
+restart A
+tick 6
+show

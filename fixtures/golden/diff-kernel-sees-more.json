@@ -1,0 +1,12 @@
+{"type":"comparison","result":"incomparable","construction":"3"}
+{"type":"identity","name":"inventory","state":"changed","before":"sha256:1d0159e944b9625e8520624a953d2d794a28cbfa7933dff396a2dc7ab045d94c","after":"sha256:a67bc1996f26ac17dd924d216e8e288ecf6eb49dae040508cbc1d91cd02eb8d8"}
+{"type":"identity","name":"topology","state":"changed","before":"sha256:a264a3b2e6a37bb75453006cef3d9ff4a50c573e0bc93fe0ca57f86874b009e3","after":"sha256:00abcc1103068c7f3b92ff55b26842f68360689c96d7fdc3ae032e7aad61b7dc"}
+{"type":"identity","name":"firmware","state":"same","before":"sha256:c521b6d0cf18cda46a190026a41095245eae1a145437b6582721151e65a1817b","after":"sha256:c521b6d0cf18cda46a190026a41095245eae1a145437b6582721151e65a1817b"}
+{"type":"identity","name":"operational","state":"changed","before":"sha256:3993a9d90a251f911c08cec891b16f989f1795e325a5fd37a4bf42c454549754","after":"sha256:1a4f640833ea690ea3fde083ce527482dd64e77a7c9b00fe74f086fda578528c"}
+{"type":"identity","name":"discovery","state":"changed","before":"sha256:0415d7929af312e9182a04c04b025f28f1b9f70f003ea4dc31d80050f65781f4","after":"sha256:a9366d8badd7709f6dae8f8b05a75545ff30cd07cb5dc0ea23aaad92953eeffc"}
+{"type":"incomparable","component":"topology","id":"domain:dma:device:0000:00:02.0","reason":"unknown-on-one-side"}
+{"type":"incomparable","component":"operational","id":"device:0000:00:02.0:remapped","reason":"unknown-on-one-side"}
+{"type":"change","component":"discovery","id":"fact:remapping-unit-ignored-for-graphics","change":"changed","kind":"content","before":"yes observed discovery-environment","after":"no observed discovery-environment"}
+{"type":"change","component":"discovery","id":"fact:remapping-units-visible","change":"changed","kind":"content","before":"no observed discovery-environment","after":"yes observed discovery-environment"}
+{"type":"change","component":"discovery","id":"setting:kernel","change":"changed","kind":"content","before":"6.1.0-synthetic","after":"6.2.0-synthetic"}
+{"type":"revalidation","required":true}

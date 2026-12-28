@@ -1,0 +1,56 @@
+partitions 5
+start A
+  -> accepted
+start B
+  -> accepted
+start C
+  -> accepted
+start D
+  -> accepted
+start E
+  -> accepted
+tick 3
+  -> done; completed start A; completed start B; completed start C; completed start D; completed start E
+fault B,D devices
+  -> done; failed B; failed D
+show
+  A running guest=runs op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  B failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=devices memory=image
+  C running guest=runs op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  D failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=devices memory=image
+  E running guest=runs op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok endpoint=up tick=3
+recover B
+  -> accepted
+recover D
+  -> accepted
+tick 7
+  -> done; completed recover B; completed recover D
+restart A
+  -> accepted
+restart C
+  -> accepted
+restart E
+  -> accepted
+tick 6
+  -> done; completed restart A; completed restart C; completed restart E
+show
+  A running guest=runs op=- version=4 epoch=2 progress=9 uncertain=- memory=image
+  B running guest=runs op=- version=5 epoch=2 progress=6 uncertain=- memory=image
+  C running guest=runs op=- version=4 epoch=2 progress=9 uncertain=- memory=image
+  D running guest=runs op=- version=5 epoch=2 progress=6 uncertain=- memory=image
+  E running guest=runs op=- version=4 epoch=2 progress=9 uncertain=- memory=image
+  platform=ok endpoint=up tick=16
+fault platform none
+  -> done; escalated to platform; failed A; failed B; failed C; failed D; failed E
+recover A
+  -> accepted
+tick 1
+  -> done; refused-at-execution recover A
+show
+  A failed guest=stopped op=- version=7 epoch=2 progress=9 uncertain=- memory=image
+  B failed guest=stopped op=- version=6 epoch=2 progress=6 uncertain=- memory=image
+  C failed guest=stopped op=- version=5 epoch=2 progress=9 uncertain=- memory=image
+  D failed guest=stopped op=- version=6 epoch=2 progress=6 uncertain=- memory=image
+  E failed guest=stopped op=- version=5 epoch=2 progress=9 uncertain=- memory=image
+  platform=lost endpoint=up tick=17

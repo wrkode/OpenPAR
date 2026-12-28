@@ -1,0 +1,46 @@
+openpar-inventory 3
+platform x
+granule 4096
+smt on
+processors complete
+node 0
+cpu 0 core 0 socket 0 node 0 kind uniform
+cpu 1 core 0 socket 0 node 0 kind uniform
+cpu 2 core 1 socket 0 node 0 kind uniform
+cpu 3 core 1 socket 0 node 0 kind uniform
+cpu 4 core 2 socket 0 node 0 kind uniform
+cpu 5 core 2 socket 0 node 0 kind uniform
+cpu 6 core 3 socket 0 node 0 kind uniform
+cpu 7 core 3 socket 0 node 0 kind uniform
+memory 0x0 0xa0000 node 0
+memory 0x100000 0x7a000000 node 0
+memory 0x100000000 0x480000000 node 0
+reserved 0x9f000 0xa0000 firmware
+reserved 0x60000000 0x64000000 firmware
+reserved 0x76000000 0x7a000000 device-dma
+reserved 0x7a000000 0x80000000 firmware
+pci complete
+device 0000:00:02.0 class 030000 parent root firmware-dma yes remapped yes
+device 0000:00:14.0 class 0c0330 parent root firmware-dma yes remapped yes
+bridge 0000:00:1d.0 secondary 1 subordinate 1 class 060400 parent root firmware-dma no remapped unknown
+bridge 0000:00:1d.1 secondary 2 subordinate 2 class 060400 parent root firmware-dma no remapped unknown
+device 0000:00:1f.3 class 040300 parent root firmware-dma no remapped yes
+device 0000:00:1f.6 class 020000 parent root firmware-dma no remapped yes
+device 0000:01:00.0 class 010802 parent 0000:00:1d.0 firmware-dma no remapped yes
+device 0000:02:00.0 class 028000 parent 0000:00:1d.1 firmware-dma no remapped yes
+domain dma device:0000:00:02.0 device:0000:00:02.0 reported
+domain dma device:0000:00:14.0 device:0000:00:14.0 reported
+domain dma device:0000:00:1f.3 device:0000:00:1f.3 reported
+domain dma device:0000:00:1f.3 device:0000:00:1f.6 reported
+domain dma device:0000:01:00.0 device:0000:01:00.0 reported
+domain dma device:0000:02:00.0 device:0000:02:00.0 reported
+domain interrupt device:0000:01:00.0 device:0000:01:00.0 reported
+domain interrupt device:0000:02:00.0 device:0000:02:00.0 reported
+domain reset device:0000:00:02.0 device:0000:00:02.0 inferred
+domain reset device:0000:00:1f.6 device:0000:00:1f.6 inferred
+domain reset device:0000:01:00.0 device:0000:01:00.0 inferred
+domain reset device:0000:02:00.0 device:0000:02:00.0 inferred
+feature ept yes observed hardware-advertisement
+feature interrupt-remapping yes derived
+feature vmx yes observed hardware-advertisement
+feature vt-d yes observed firmware-description

@@ -1,0 +1,26 @@
+partitions 2
+start A
+  -> accepted
+start B
+  -> accepted
+tick 3
+  -> done; completed start A; completed start B
+write A 41
+  -> done
+show
+  A running guest=runs op=- version=2 epoch=1 progress=0 uncertain=- memory=written
+  B running guest=runs op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok endpoint=up tick=3
+restart A
+  -> accepted
+tick 1
+show
+  A running guest=runs op=restart next quiesce version=3 epoch=1 progress=1 uncertain=- memory=written
+  B running guest=runs op=- version=2 epoch=1 progress=1 uncertain=- memory=image
+  platform=ok endpoint=up tick=4
+tick 5
+  -> done; completed restart A
+show
+  A running guest=runs op=- version=4 epoch=2 progress=2 uncertain=- memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=6 uncertain=- memory=image
+  platform=ok endpoint=up tick=9

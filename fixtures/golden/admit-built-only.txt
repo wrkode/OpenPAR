@@ -1,0 +1,18 @@
+Rejected: E_EVIDENCE_INSUFFICIENT capability=host-independence subject=platform because=requested stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=exclusive-cpu subject=partition:1 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=private-memory subject=partition:1 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=operator-relaunch subject=partition:1 because=requested stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=fault-containment subject=partition:1 because=requested stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=exclusive-cpu subject=partition:2 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=private-memory subject=partition:2 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=operator-relaunch subject=partition:2 because=requested stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=fault-containment subject=partition:2 because=requested stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.

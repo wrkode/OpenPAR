@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "openpar-monitor"
+version = "0.0.3"
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Experimental monitor of OpenPAR: entry and handover validation, QEMU/OVMF only."
+
+[features]
+# Failure injections for the emulated experiments (docs/verification/emulation.md,
+# section 4). A build without it has no injection
+# path, and tools/check.sh makes sure of that.
+emulation-experiments = []
+
+# The only dependency: the handover contract (and through it the ownership
+# types and the digest). Justified in docs/specifications/monitor.md, section 4;
+# tools/check.sh compares the whole graph with crates/monitor/dependencies.txt.
+[dependencies]
+openpar-native-model = { path = "../native-model" }
+
+[dev-dependencies]
+openpar-core = { path = "../core" }

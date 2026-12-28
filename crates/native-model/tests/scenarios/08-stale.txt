@@ -1,0 +1,15 @@
+# Requests that no longer hold: expired, another plan, another boot, an
+# unknown partition, and one issued before the partition changed.
+partitions 2
+start A
+start B
+tick 3
+restart A until=+0
+tick 1
+again
+restart A plan=other
+restart A boot=other
+restart C
+crash A
+recover A version=4
+show

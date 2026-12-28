@@ -1,0 +1,13 @@
+# The first start under the plan, its three steps, a guest reboot, shutdown,
+# an operator restart (docs/specifications/execution-contracts.md: plan, self and restart authorities, A).
+record processors=2 structures=2
+request boot plan => accepted state=starting epoch=1 free=0
+step => accepted state=starting
+step => accepted state=starting
+step => accepted state=running
+request reboot self => accepted state=starting epoch=2 free=0
+step => accepted
+step => accepted
+step => accepted state=running
+shutdown => accepted state=stopped free=2
+request restart restart => accepted state=starting epoch=3 free=0

@@ -1,0 +1,14 @@
+openpar-intent 2
+monitor dedicated
+claim monitor core-count 2
+claim monitor memory-size 0x40000000
+claim monitor locality node 0
+claim partition:1 core-count 90
+claim partition:1 memory-size 0x1800000000
+claim partition:1 locality any
+claim partition:2 core-count 48
+claim partition:2 memory-size 0x1000000000
+claim partition:2 locality node 3
+claim partition:3 core-count 40
+claim partition:3 memory-size 0x800000000
+claim partition:3 locality single-node

@@ -1,0 +1,31 @@
+# Operations cut short: a failing step, a fault in A's scope, a guest crash
+# during a stop, a revalidation that finds the machine changed, a failure
+# before the first step.
+partitions 2
+start A
+start B
+tick 3
+restart A
+tick 1
+fail A
+show
+recover A
+tick 7
+restart A
+tick 2
+fault A devices
+show
+recover A
+tick 7
+stop A
+tick 1
+crash A
+recover A
+tick 7
+live A no
+restart A
+tick 1
+live A yes
+restart A
+fail A
+show

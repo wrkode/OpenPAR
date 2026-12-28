@@ -1,0 +1,38 @@
+Rejected: E_FEATURE_UNKNOWN feature=vmx
+  [InsufficientEvidence] The runtime needs a platform feature, and it is not known whether it is present.
+Rejected: E_FEATURE_UNKNOWN feature=ept
+  [InsufficientEvidence] The runtime needs a platform feature, and it is not known whether it is present.
+Rejected: E_FEATURE_UNKNOWN feature=vt-d
+  [InsufficientEvidence] The runtime needs a platform feature, and it is not known whether it is present.
+Rejected: E_FEATURE_UNKNOWN feature=interrupt-remapping
+  [InsufficientEvidence] The runtime needs a platform feature, and it is not known whether it is present.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=host-independence subject=platform because=requested stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=exclusive-cpu subject=partition:1 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_CONDITION_UNMET capability=private-memory subject=partition:1 because=baseline condition=setup-verified
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_CONDITION_UNMET capability=private-memory subject=partition:1 because=baseline condition=tested-configuration
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=private-memory subject=partition:1 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_CAPABILITY_UNSUPPORTED capability=operator-relaunch subject=partition:1 because=requested
+  [UnsupportedCapability] The runtime is known not to provide this.
+Rejected: E_CONDITION_UNMET capability=fault-containment subject=partition:1 because=requested condition=peer-running
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=fault-containment subject=partition:1 because=requested stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=exclusive-cpu subject=partition:2 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_CONDITION_UNMET capability=private-memory subject=partition:2 because=baseline condition=setup-verified
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_CONDITION_UNMET capability=private-memory subject=partition:2 because=baseline condition=tested-configuration
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=private-memory subject=partition:2 because=baseline stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.
+Rejected: E_CAPABILITY_UNSUPPORTED capability=operator-relaunch subject=partition:2 because=requested
+  [UnsupportedCapability] The runtime is known not to provide this.
+Rejected: E_CONDITION_UNMET capability=fault-containment subject=partition:2 because=requested condition=peer-running
+  [InsufficientEvidence] Support depends on a condition that is not known to hold.
+Rejected: E_EVIDENCE_INSUFFICIENT capability=fault-containment subject=partition:2 because=requested stage=simulation
+  [InsufficientEvidence] No passing observation is of a kind that counts here. Documents, source review and successful builds never do.

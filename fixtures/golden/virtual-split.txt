@@ -1,0 +1,4 @@
+Rejected: E_VIRTUAL_SPLIT holder=partition:1 device=0000:03:00.1 other=0000:03:00.0 owner=unassigned
+  [UnsatisfiableConstraints] A physical function controls its virtual functions and resets them with itself. So they need one owner.
+Rejected: E_VIRTUAL_SPLIT holder=partition:2 device=0000:03:00.2 other=0000:03:00.0 owner=unassigned
+  [UnsatisfiableConstraints] A physical function controls its virtual functions and resets them with itself. So they need one owner.

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "openpar-capture"
+version = "0.0.3"
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Turns captures of a Linux machine and facts about it into OpenPAR inventories."
+
+[dependencies]
+openpar-tables = { path = "../tables" }

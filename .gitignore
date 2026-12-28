@@ -1,0 +1,25 @@
+# Build output
+/target/
+__pycache__/
+*.pyc
+
+# Captures and evidence of real machines identify those machines: never commit them
+/lab/
+/evidence/
+/captures/
+
+# Local environment, credentials and editor state
+.env
+.env.*
+*.pem
+*.key
+.idea/
+.vscode/
+*.swp
+*.orig
+*.rej
+*~
+
+# Operating system metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+# Emergency containment stops; platform recovery restores the guarantees and
+# nothing else; each partition then needs its own recovery.
+partitions 2
+start A
+answer A
+start B
+answer B
+contain A
+contain A nonce=1
+fault platform none
+# The observation of the platform from before the failure does not count.
+recover-platform
+observe-platform 7 no
+recover-platform
+observe-platform 7 yes
+recover-platform
+recover-platform
+show
+recover B
+answer B
+show

@@ -1,0 +1,27 @@
+partitions 1
+start A
+  -> accepted
+clock 4
+done A
+  -> done
+clock 4
+done A
+  -> done; completed start A
+show
+  A running guest=may-run op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=8
+restart A
+  -> accepted
+clock 4
+done A
+  -> done
+clock 4
+done A
+  -> done
+clock 5
+  -> done; timed-out restart A at scrub; failed A
+done A stale
+  -> ignored; stale-report A
+show
+  A failed guest=stopped op=- version=4 epoch=1 progress=0 uncertain=memory memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=21

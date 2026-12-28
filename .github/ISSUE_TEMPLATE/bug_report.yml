@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Bug report
+description: Something behaves differently from what the documentation says
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not use this form for security problems; see SECURITY.md.
+        Do not attach captures or logs of a real machine: they identify it. A small made-up inventory that shows the problem is best.
+  - type: input
+    id: revision
+    attributes:
+      label: Revision
+      description: The commit you used (`git rev-parse HEAD`).
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - openparctl, planning or validation
+        - Capture and import of descriptions
+        - UEFI probe (emulation)
+        - Boot stage or monitor (emulation)
+        - Models and proofs
+        - Build, tools or CI
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands and the smallest input that shows the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, processor architecture, `rustc --version`, and the QEMU version if it matters.

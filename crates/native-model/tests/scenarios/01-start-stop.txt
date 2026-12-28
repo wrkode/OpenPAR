@@ -1,0 +1,13 @@
+# Start and stop one partition while the other runs.
+partitions 2
+start B
+tick 3
+start A
+tick 3
+show
+stop A
+tick 3
+show
+start A
+tick 3
+show

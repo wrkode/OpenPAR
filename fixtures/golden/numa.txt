@@ -1,0 +1,18 @@
+platform=synthetic-server
+monitor=dedicated
+monitor cores=0 memory=[0x100000,0x1100000) devices=none
+partition:1 cores=2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40 memory=[0x100000000,0x900000000) devices=0000:03:00.0
+partition:2 cores=64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102 memory=[0x1080000000,0x1880000000) devices=0000:84:00.0
+unassigned cores=42,44,46,104,106,108,110 memory=[0x0,0xa0000)@0,[0x1100000,0x68000000)@0,[0x900000000,0x1080000000)@0,[0x1880000000,0x2080000000)@1 devices=0000:01:00.0
+account cores total=48 monitor=1 partitions=40 held=0 unassigned=7
+account bytes total=0x1feffa0000 reserved=0x8000000 monitor=0x1000000 partitions=0x1000000000 held=0x0 unassigned=0xfe6fa0000
+account devices total=3 monitor=0 partitions=2 held=0 unassigned=1
+identity construction 4
+identity inventory sha256:5a3aa4b6dc971f8ed22379bc3ba88d64d7c19654911be396ceab8e6c6ef5ddcb
+identity topology sha256:4857e63cd0abee6b4c628c81252a4f9696f4d76a60468ee6be92072e87523342
+identity firmware sha256:98fd0bca9099a5affa3340ecff532cc7d17a7bdf91b07411623de7a3e4ea3586
+identity operational sha256:c2fd987b1f620e1f26d50eeab35d12af24d9cd08b8c303f6c146ae4eadfc5d7f
+identity discovery sha256:43cde341b96a94e44c56d3af123c4b4ddb74fe00227505b0dcf3b0c2acaa7f39
+identity intent sha256:adae6a74e56b2d00e81d7ef736003f7318cf6f6f358d36257b707d5fb2b0c780
+identity plan sha256:ee8719c2b4d666714da3166863d535a1d2a72c105d1fc130b01d7191cd1445e9
+Simulation passed. No hardware changes. Runtime capabilities not evaluated.

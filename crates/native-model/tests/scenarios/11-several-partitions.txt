@@ -1,0 +1,24 @@
+# Five partitions. A fault in a domain shared by B and D reaches both and no
+# other. Every partition is operated on in turn; the rest advance. Then a
+# platform failure: every partition stops, and nothing passes revalidation.
+partitions 5
+start A
+start B
+start C
+start D
+start E
+tick 3
+fault B,D devices
+show
+recover B
+recover D
+tick 7
+restart A
+restart C
+restart E
+tick 6
+show
+fault platform none
+recover A
+tick 1
+show

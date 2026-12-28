@@ -1,0 +1,46 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+start B
+  -> accepted
+answer B
+  -> done
+  -> done; completed start B
+contain A
+  -> accepted; contained A; failed A
+contain A nonce=1
+  -> refused replayed
+fault platform none
+  -> done; escalated to platform (platform); failed A; failed B
+recover-platform
+  -> refused revalidation
+observe-platform 7 no
+  -> done
+recover-platform
+  -> refused revalidation
+observe-platform 7 yes
+  -> done
+recover-platform
+  -> accepted; platform guarantees restored
+recover-platform
+  -> refused wrong-phase
+show
+  A failed guest=stopped op=- version=4 epoch=1 progress=0 uncertain=- memory=image
+  B failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=1 evidence=7 fresh=yes endpoint=up clock=0
+recover B
+  -> accepted
+answer B
+  -> done
+  -> done
+  -> done
+  -> done
+  -> done
+  -> done; completed recover B
+show
+  A failed guest=stopped op=- version=4 epoch=1 progress=0 uncertain=- memory=image
+  B running guest=may-run op=- version=5 epoch=2 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=1 evidence=7 fresh=yes endpoint=up clock=0

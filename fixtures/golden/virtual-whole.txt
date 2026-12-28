@@ -1,0 +1,27 @@
+platform=synthetic-server
+monitor=resident
+monitor cores=none memory=[0x100000,0x1100000) devices=none
+partition:1 cores=0,2 memory=[0x1100000,0x11100000) devices=0000:03:00.0,0000:03:00.1,0000:03:00.2
+partition:2 cores=4,6 memory=[0x11100000,0x21100000) devices=0000:04:00.0
+unassigned cores=8,10,12,14,16,18,20,22,24,26,28,30 memory=[0x0,0xa0000)@0,[0x21100000,0x68000000)@0,[0x100000000,0x1000000000)@0 devices=0000:01:00.0
+account cores total=16 monitor=0 partitions=4 held=0 unassigned=12
+account bytes total=0xf6ffa0000 reserved=0x8000000 monitor=0x1000000 partitions=0x20000000 held=0x0 unassigned=0xf46fa0000
+account devices total=5 monitor=0 partitions=4 held=0 unassigned=1
+identity construction 4
+identity inventory sha256:1905646ce265577335987612ee9729863c9c312a5ce82094aa7224ac931af4c5
+identity topology sha256:22f44762048478dd47d05f0945b728fc23abe4e17033d4316fd6f714f5592f6d
+identity firmware sha256:a1c278c5ef615c9b15cd505b9180a3551f849c32744dd2e58a23849b23d38f4a
+identity operational sha256:e215ee8bd9d575cc30625e2f159c699c993830fd39c0273bf5a985146fe053bb
+identity discovery sha256:97ba9871443294a25400166904593eeebe66a4569af0c4719f068ab157c04320
+identity intent sha256:b46c4bfb78fc32d1f66ad705928d2bf7486f579fbf68f2f2de412fb6a6d155f6
+identity plan sha256:b01f495ebd10ae306d2642cf5110528a43842790f8e7f911e8af54c6429306fc
+identity evidence sha256:d4dbd5b328e1d11b8df3a237643fc0c4edad1957c49c9a2f2d31e0e6082f009d
+identity policy ...
+identity admission ...
+scope=model@1/two-partitions/synthetic-server
+boundary 0000:03:00.0 dma=reported interrupt=reported reset=inferred
+boundary 0000:03:00.1 dma=reported interrupt=reported reset=inferred
+boundary 0000:03:00.2 dma=reported interrupt=reported reset=inferred
+boundary 0000:04:00.0 dma=reported interrupt=reported reset=inferred
+Admitted for simulation only, with 2 modeled guests. The profile is an unauthenticated file.
+No hardware changes. Not a launch approval.

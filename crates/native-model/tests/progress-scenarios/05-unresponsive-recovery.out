@@ -1,0 +1,30 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+start B
+  -> accepted
+answer B
+  -> done
+  -> done; completed start B
+crash A
+  -> done; failed A
+recover A
+  -> accepted
+clock 5
+  -> done; timed-out recover A at quiesce; quarantined A
+show
+  A quarantined guest=stopped op=- version=5 epoch=1 progress=0 uncertain=cores+memory memory=image
+  B running guest=may-run op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=5
+done A stale
+  -> ignored; stale-report A
+recover A
+  -> refused quarantined
+run B 4
+show
+  A quarantined guest=stopped op=- version=5 epoch=1 progress=0 uncertain=cores+memory memory=image
+  B running guest=may-run op=- version=2 epoch=1 progress=4 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=5

@@ -1,0 +1,24 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{rs,py,sh}]
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml,toml,json}]
+indent_style = space
+indent_size = 2
+
+# Digests and tests depend on every byte of these.
+[fixtures/**]
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+
+[crates/**/tests/**.txt]
+insert_final_newline = unset
+trim_trailing_whitespace = unset

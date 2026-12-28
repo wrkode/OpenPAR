@@ -1,0 +1,16 @@
+# A containment order for A's first instance is prepared, A is restarted (a
+# new instance), and only then does the order arrive: it names an instance
+# that no longer occupies A and does nothing. An order for the current
+# instance acts.
+partitions 2
+start A
+answer A
+start B
+answer B
+prepare first contain A
+restart A
+answer A
+deliver first
+show
+contain A
+show

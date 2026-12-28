@@ -1,0 +1,4 @@
+openpar-monitor v0.0.3
+openpar-native-model v0.0.3
+openpar-core v0.0.3
+openpar-digest v0.0.3

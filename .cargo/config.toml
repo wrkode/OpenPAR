@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# The UEFI linker writes a time and a random signature for a debug database
+# into every program. Without them, builds from the same sources and compiler
+# are identical, also in other directories and on other hosts. See
+# docs/development/reproducible-builds.md.
+[target.x86_64-unknown-uefi]
+rustflags = ["-C", "link-arg=/Brepro", "-C", "link-arg=/DEBUG:NONE"]
+# The monitor is linked at a fixed address (crates/monitor/link.ld) and
+# loaded there by the boot stage without relocation. The linker script is
+# given here, relative to the workspace root where Cargo runs the compiler,
+# and not by a build script: a build script is compiled for the host, and its
+# identity enters the monitor's symbol hashes, so the monitor would differ
+# between hosts. Cargo does not track link.ld: after
+# changing it, run `cargo clean -p openpar-monitor`. Library builds for this
+# target ignore the link arguments.
+[target.x86_64-unknown-none]
+rustflags = ["-C", "relocation-model=static", "-C", "link-arg=-Tcrates/monitor/link.ld", "-C", "link-arg=--no-pie", "-C", "link-arg=--build-id=none"]

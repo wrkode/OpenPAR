@@ -1,0 +1,14 @@
+# A's guest asks for its own reboot, then its own shutdown. No authorization
+# is needed for that, and it cannot ask for anything on B.
+partitions 2
+start A
+start B
+tick 3
+reboot A
+shutdown A
+tick 6
+show
+shutdown A
+tick 3
+reboot A
+show

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "openpar-execution-model"
+version = "0.0.3"
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Host-only models of OpenPAR's partition execution contracts. Not a runtime; never a dependency of the boot stage or the monitor."
+
+[dependencies]
+openpar-core = { path = "../core" }
+openpar-native-model = { path = "../native-model" }
+
+[dev-dependencies]
+openpar-plan = { path = "../plan" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }

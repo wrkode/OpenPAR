@@ -1,0 +1,13 @@
+platform=synthetic-sparse
+monitor=resident
+monitor cores=none memory=[0x20100000,0x24100000) devices=none
+partition:1 cores=0,512 memory=[0x100000,0x20100000) devices=none
+partition:2 cores=4096,4294967295 memory=[0x400000000,0x420000000) devices=none
+unassigned cores=none memory=[0x24100000,0x100000000)@2,[0x420000000,0x500000000)@7 devices=none
+account cores total=4 monitor=0 partitions=4 held=0 unassigned=0
+account bytes total=0x200000000 reserved=0x100000 monitor=0x4000000 partitions=0x40000000 held=0x0 unassigned=0x1bbf00000
+account devices total=0 monitor=0 partitions=0 held=0 unassigned=0
+identity inventory sha256:3ccde239fd9d7c5afc94814adf760858bdd33fe46728c0870dc0055006890237
+identity intent sha256:536bb96c7a86de9bddec5ef13051c01ae76ca0439fc1746a69459514b4a8451e
+identity plan sha256:af51904c51a059aa5e0e0ee9336828a4734972d28c5a14346e93804eb35cd69a
+Simulation passed. No hardware changes. Runtime capabilities not evaluated.

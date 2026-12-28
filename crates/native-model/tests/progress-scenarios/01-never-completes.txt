@@ -1,0 +1,15 @@
+# A's processors never confirm they stopped. The step's budget runs out, the
+# restart fails, cores and memory are uncertain; B's record never changes and
+# B advances exactly when the environment runs it.
+partitions 2
+start A
+answer A
+start B
+answer B
+restart A
+run B 3
+clock 4
+show
+clock 1
+run B 2
+show

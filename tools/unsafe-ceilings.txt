@@ -1,0 +1,17 @@
+# Ceilings of the unsafe inventory, per component of tools/unsafe-metrics.py
+# (docs/development/unsafe-policy.md, section 4). Columns:
+#   component unsafe-lines blocks items
+# `tools/unsafe-metrics.py --check tools/unsafe-ceilings.txt` (in
+# tools/check.sh) fails if a component measures more on any column, or if a
+# component is missing here. Raise a figure only in a change that explains why
+# the code cannot be safe and that a maintainer approves. A ceiling bounds the
+# amount of unsafe code; it says nothing about whether that code is right.
+probe-firmware-interface 51 35 6
+probe-all 51 35 6
+native-model 0 0 0
+boot-stage-safe-logic 0 0 0
+boot-stage-firmware-interface 64 27 3
+boot-stage-complete 64 27 3
+monitor-safe-logic 0 0 0
+monitor-privileged-interface 258 17 7
+monitor-complete 258 17 7

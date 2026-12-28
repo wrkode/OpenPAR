@@ -1,0 +1,17 @@
+# Two partitions with a network card each. Works on several synthetic machines.
+openpar-intent 2
+target runtime model revision 1 configuration two-partitions
+monitor resident
+claim monitor memory-size 0x1000000
+claim monitor locality any
+claim partition:1 core-count 2
+claim partition:1 memory-size 0x10000000
+claim partition:1 device 0000:03:00.0
+claim partition:1 locality any
+claim partition:2 core-count 2
+claim partition:2 memory-size 0x10000000
+claim partition:2 device 0000:04:00.0
+claim partition:2 locality any
+require platform host-independence
+require partition:1 operator-relaunch
+require partition:2 operator-relaunch

@@ -1,0 +1,204 @@
+== contradictory
+comparison different construction 3
+identity inventory changed
+identity topology changed
+identity firmware same
+identity operational same
+identity discovery same
+change topology fact:interrupt-remapping-detected changed
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 2
+== declared
+comparison different construction 3
+identity inventory changed
+identity topology changed
+identity firmware same
+identity operational same
+identity discovery same
+change topology fact:vmx changed provenance
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 2
+== device-added
+comparison different construction 3
+identity inventory changed
+identity topology changed
+identity firmware changed
+identity operational changed
+identity discovery same
+change topology device:0000:04:00.1 added
+change firmware device:0000:04:00.1:firmware-dma added
+change operational device:0000:04:00.1:remapped added
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 2
+== device-removed
+comparison different construction 3
+identity inventory changed
+identity topology changed
+identity firmware changed
+identity operational changed
+identity discovery same
+change topology device:0000:04:00.0 removed
+change topology domain:dma:device:0000:04:00.0 removed
+change topology domain:interrupt:device:0000:04:00.0 removed
+change topology domain:reset:device:0000:04:00.0 removed
+change firmware device:0000:04:00.0:firmware-dma removed
+change operational device:0000:04:00.0:remapped removed
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 2
+== firmware
+comparison different construction 3
+identity inventory changed
+identity topology same
+identity firmware changed
+identity operational same
+identity discovery same
+change firmware fact:vt-d-setting changed
+change firmware reserved:0x5e000000-0x60000000:device-dma removed
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 2
+== incomplete
+comparison incomparable construction 3
+identity inventory changed
+identity topology changed
+identity firmware changed
+identity operational changed
+identity discovery same
+incomparable topology device:0000:04:00.0 device-list-incomplete
+incomparable topology domain:dma:device:0000:04:00.0 device-list-incomplete
+incomparable topology domain:interrupt:device:0000:04:00.0 device-list-incomplete
+incomparable topology domain:reset:device:0000:04:00.0 device-list-incomplete
+change topology pci changed
+incomparable firmware device:0000:04:00.0:firmware-dma device-list-incomplete
+incomparable operational device:0000:04:00.0:remapped device-list-incomplete
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 3
+== invalid-duplicate
+Rejected: E_DIFF_INVALID inventory=b
+  One of the two inventories cannot be read, so nothing was compared.
+Rejected: E_FEATURE_DUPLICATE
+  A platform feature is listed twice.
+exit 1
+== kernel
+comparison different construction 3
+identity inventory changed
+identity topology same
+identity firmware same
+identity operational same
+identity discovery changed
+change discovery setting:kernel changed
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 2
+== kernel-sees-more
+comparison incomparable construction 3
+identity inventory changed
+identity topology changed
+identity firmware same
+identity operational changed
+identity discovery changed
+incomparable topology domain:dma:device:0000:00:02.0 unknown-on-one-side
+incomparable operational device:0000:00:02.0:remapped unknown-on-one-side
+change discovery fact:remapping-unit-ignored-for-graphics changed
+change discovery fact:remapping-units-visible changed
+change discovery setting:kernel changed
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 3
+== label
+comparison different construction 3
+identity inventory changed
+identity topology same
+identity firmware same
+identity operational same
+identity discovery same
+change platform label changed from synthetic-laptop to synthetic-laptop-2
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 2
+== legacy
+comparison incomparable construction 3/2
+Identities of different constructions are never compared or converted.
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 3
+== offline
+comparison incomparable construction 3
+identity inventory changed
+identity topology changed
+identity firmware same
+identity operational changed
+identity discovery same
+incomparable topology cpu:3 processor-list-incomplete
+change topology processors changed
+change operational offline:3 added
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 3
+== operational
+comparison different construction 3
+identity inventory changed
+identity topology changed
+identity firmware same
+identity operational changed
+identity discovery same
+change topology domain:interrupt:device:0000:03:00.0 changed
+change operational device:0000:03:00.0:remapped changed
+change operational fact:interrupt-remapping-active changed
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 2
+== provenance-unknown
+comparison incomparable construction 3
+identity inventory changed
+identity topology same
+identity firmware same
+identity operational same
+identity discovery changed
+incomparable discovery setting:completeness unknown-on-one-side
+incomparable discovery setting:exit-status unknown-on-one-side
+incomparable discovery setting:kernel unknown-on-one-side
+incomparable discovery setting:revision unknown-on-one-side
+incomparable discovery setting:revision-basis unknown-on-one-side
+incomparable discovery setting:script unknown-on-one-side
+incomparable discovery setting:tool-version unknown-on-one-side
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 3
+== renumbered
+comparison identical construction 3
+identity inventory same
+identity topology same
+identity firmware same
+identity operational same
+identity discovery same
+revalidation not required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 0
+== reordered
+comparison identical construction 3
+identity inventory same
+identity topology same
+identity firmware same
+identity operational same
+identity discovery same
+revalidation not required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 0
+== tool
+comparison different construction 3
+identity inventory changed
+identity topology same
+identity firmware same
+identity operational same
+identity discovery changed
+change discovery setting:script changed
+change discovery setting:tool-version changed
+revalidation required
+This compares descriptions. It names what differs, not why, and authenticates nothing.
+exit 2

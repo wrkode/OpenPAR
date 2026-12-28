@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Documentation problem
+description: Something is wrong, unclear or missing in the documentation
+labels: [documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page and section
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear?
+      description: If the documentation and the code disagree, say what each of them does.
+    validations:
+      required: true

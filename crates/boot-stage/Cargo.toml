@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "openpar-boot-stage"
+version = "0.0.3"
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Experimental UEFI boot stage of OpenPAR, QEMU/OVMF only."
+
+[features]
+# Failure injection for the experiments under emulation only
+# (docs/specifications/boot-stage.md, section 9). A build without it has no injection path, and
+# tools/check.sh makes sure of that.
+emulation-experiments = []
+
+[dependencies]
+openpar-native-model = { path = "../native-model" }
+openpar-tables = { path = "../tables" }
+openpar-core = { path = "../core" }
+
+[dev-dependencies]
+openpar-digest = { path = "../digest" }

@@ -1,0 +1,34 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+prepare old restart A
+  (prepared, not sent)
+prepare cancel revoke A
+  (prepared, not sent)
+deliver old
+  -> accepted
+answer A
+  -> done
+  -> done
+  -> done
+  -> done
+  -> done; completed restart A
+show
+  A running guest=may-run op=- version=4 epoch=2 progress=0 uncertain=- memory=image
+  B stopped guest=stopped op=- version=0 epoch=0 progress=0 uncertain=- memory=clear
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0
+prepare old2 stop A
+  (prepared, not sent)
+prepare cancel2 revoke A
+  (prepared, not sent)
+deliver cancel2
+  -> accepted; revoked A up to 5
+deliver old2
+  -> refused revoked
+show
+  A running guest=may-run op=- version=4 epoch=2 progress=0 uncertain=- memory=image
+  B stopped guest=stopped op=- version=0 epoch=0 progress=0 uncertain=- memory=clear
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0

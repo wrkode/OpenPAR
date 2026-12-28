@@ -1,0 +1,42 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+start B
+  -> accepted
+answer B
+  -> done
+  -> done; completed start B
+exhaust A epochs
+  (set up)
+restart A
+  -> refused exhausted
+stop A
+  -> accepted
+answer A
+  -> done
+  -> done; completed stop A
+exhaust B ids
+  (set up)
+stop B
+  -> refused exhausted
+contain B
+  -> accepted; contained B; failed B
+exhaust failures
+  (set up)
+fault platform none
+  -> done; escalated to platform (platform); failed A; failed B
+observe-platform 3 yes
+  -> done
+recover-platform
+  -> refused exhausted
+exhaust clock
+  (set up)
+clock
+  -> done; clock no longer trusted
+show
+  A failed guest=stopped op=- version=5 epoch=4294967295 progress=0 uncertain=- memory=image
+  B failed guest=stopped op=- version=4 epoch=1 progress=0 uncertain=- memory=image
+  platform=lost failure-epoch=4294967295 evidence=3 fresh=no endpoint=up clock=18446744073709551607

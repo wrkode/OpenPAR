@@ -1,0 +1,34 @@
+partitions 2
+start A
+  -> accepted
+start B
+  -> accepted
+tick 3
+  -> done; completed start A; completed start B
+crash A
+  -> done; failed A
+recover A
+  -> accepted
+tick 3
+show
+  A failed guest=stopped op=recover next scrub version=4 epoch=1 progress=0 uncertain=- memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=3 uncertain=- memory=image
+  platform=ok endpoint=up tick=6
+fail A
+  -> done; step-failed recover A at scrub; quarantined A
+show
+  A quarantined guest=stopped op=- version=5 epoch=1 progress=0 uncertain=memory memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=3 uncertain=- memory=image
+  platform=ok endpoint=up tick=6
+recover A
+  -> refused quarantined
+start A
+  -> refused quarantined
+fault A all
+  -> done; quarantined A
+fault platform none
+  -> done; escalated to platform; quarantined A; failed B
+show
+  A quarantined guest=stopped op=- version=7 epoch=1 progress=0 uncertain=cores+memory+devices memory=image
+  B failed guest=stopped op=- version=3 epoch=1 progress=3 uncertain=- memory=image
+  platform=lost endpoint=up tick=6

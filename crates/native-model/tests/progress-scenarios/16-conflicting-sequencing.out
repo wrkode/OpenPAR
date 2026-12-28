@@ -1,0 +1,31 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+restart A seq=2
+  -> refused wrong-sequencer
+restart A nonce=9
+  -> accepted
+answer A
+  -> done
+  -> done
+  -> done
+  -> done
+  -> done; completed restart A
+stop A nonce=9
+  -> refused replayed
+stop A nonce=7
+  -> refused replayed
+stop A nonce=10
+  -> accepted
+answer A
+  -> done
+  -> done; completed stop A
+contain B seq=2
+  -> refused wrong-sequencer
+show
+  A stopped guest=stopped op=- version=6 epoch=2 progress=0 uncertain=- memory=image
+  B stopped guest=stopped op=- version=0 epoch=0 progress=0 uncertain=- memory=clear
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0

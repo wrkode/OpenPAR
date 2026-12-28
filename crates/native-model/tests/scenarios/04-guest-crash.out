@@ -1,0 +1,31 @@
+partitions 2
+start A
+  -> accepted
+start B
+  -> accepted
+tick 3
+  -> done; completed start A; completed start B
+crash A
+  -> done; failed A
+start A
+  -> refused wrong-phase
+restart A
+  -> refused wrong-phase
+show
+  A failed guest=stopped op=- version=3 epoch=1 progress=0 uncertain=- memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok endpoint=up tick=3
+recover A
+  -> accepted
+tick 7
+  -> done; completed recover A
+show
+  A running guest=runs op=- version=5 epoch=2 progress=0 uncertain=- memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=7 uncertain=- memory=image
+  platform=ok endpoint=up tick=10
+entry-failed A
+  -> done; monitor-defect-contained-in A; failed A
+show
+  A failed guest=stopped op=- version=6 epoch=2 progress=0 uncertain=- memory=image
+  B running guest=runs op=- version=2 epoch=1 progress=7 uncertain=- memory=image
+  platform=ok endpoint=up tick=10

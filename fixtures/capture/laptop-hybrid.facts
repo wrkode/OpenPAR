@@ -1,0 +1,72 @@
+# Laptop with two fast cores with SMT and eight efficient ones.
+# Synthetic. Describes no real machine.
+openpar-capture 1
+x-collected never
+granule bytes=4096
+smt state=on
+node id=0
+cpu id=0 package=0 die=0 core=0 node=0 kind=performance number=0
+cpu id=1 package=0 die=0 core=0 node=0 kind=performance number=1
+cpu id=8 package=0 die=0 core=4 node=0 kind=performance number=2
+cpu id=9 package=0 die=0 core=4 node=0 kind=performance number=3
+cpu id=64 package=0 die=0 core=32 node=0 kind=efficiency number=4
+cpu id=66 package=0 die=0 core=33 node=0 kind=efficiency number=5
+cpu id=68 package=0 die=0 core=34 node=0 kind=efficiency number=6
+cpu id=70 package=0 die=0 core=35 node=0 kind=efficiency number=7
+cpu id=72 package=0 die=0 core=36 node=0 kind=efficiency number=8
+cpu id=74 package=0 die=0 core=37 node=0 kind=efficiency number=9
+cpu id=76 package=0 die=0 core=38 node=0 kind=efficiency number=10
+cpu id=78 package=0 die=0 core=39 node=0 kind=efficiency number=11
+memory start=0x0 end=0xa0000 node=0
+memory start=0x100000 end=0x7a000000 node=0
+memory start=0x100000000 end=0x480000000 node=0
+reserved start=0x9f000 end=0xa0000 reason=firmware
+reserved start=0x60000000 end=0x64000000 reason=firmware
+reserved start=0x7a000000 end=0x80000000 reason=firmware
+reserved start=0x76000000 end=0x7a000000 reason=device-dma
+pci list=complete
+bridge at=0000:00:1d.0 secondary=1 subordinate=1 class=060400 parent=root
+bridge at=0000:00:1d.1 secondary=2 subordinate=2 class=060400 parent=root
+device at=0000:00:02.0 class=030000 parent=root dma-group=0 remap=yes line=unknown reset=function firmware-dma=yes
+device at=0000:00:14.0 class=0c0330 parent=root dma-group=3 remap=yes line=unknown reset=unknown firmware-dma=yes
+device at=0000:00:1f.3 class=040300 parent=root dma-group=8 remap=yes line=16 reset=unknown firmware-dma=no
+device at=0000:00:1f.6 class=020000 parent=root dma-group=8 remap=yes line=16 reset=function firmware-dma=no
+device at=0000:01:00.0 class=010802 parent=0000:00:1d.0 dma-group=12 remap=yes line=none reset=function firmware-dma=no
+device at=0000:02:00.0 class=028000 parent=0000:00:1d.1 dma-group=13 remap=yes line=none reset=function firmware-dma=no
+feature name=vmx state=yes
+feature name=ept state=yes
+feature name=vt-d state=yes
+feature name=interrupt-remapping state=yes
+cache level=1 kind=data bytes=49152 name=d0 package=0 die=0 core=0
+cache level=2 kind=unified bytes=1310720 name=l2-0 package=0 die=0 core=0
+cache level=3 kind=unified bytes=12582912 name=l3 package=0 die=0 core=0
+cache level=1 kind=data bytes=49152 name=d4 package=0 die=0 core=4
+cache level=2 kind=unified bytes=1310720 name=l2-4 package=0 die=0 core=4
+cache level=3 kind=unified bytes=12582912 name=l3 package=0 die=0 core=4
+cache level=1 kind=data bytes=32768 name=d32 package=0 die=0 core=32
+cache level=2 kind=unified bytes=2097152 name=l2-e8 package=0 die=0 core=32
+cache level=3 kind=unified bytes=12582912 name=l3 package=0 die=0 core=32
+cache level=1 kind=data bytes=32768 name=d33 package=0 die=0 core=33
+cache level=2 kind=unified bytes=2097152 name=l2-e8 package=0 die=0 core=33
+cache level=3 kind=unified bytes=12582912 name=l3 package=0 die=0 core=33
+cache level=1 kind=data bytes=32768 name=d34 package=0 die=0 core=34
+cache level=2 kind=unified bytes=2097152 name=l2-e8 package=0 die=0 core=34
+cache level=3 kind=unified bytes=12582912 name=l3 package=0 die=0 core=34
+cache level=1 kind=data bytes=32768 name=d35 package=0 die=0 core=35
+cache level=2 kind=unified bytes=2097152 name=l2-e8 package=0 die=0 core=35
+cache level=3 kind=unified bytes=12582912 name=l3 package=0 die=0 core=35
+cache level=1 kind=data bytes=32768 name=d36 package=0 die=0 core=36
+cache level=2 kind=unified bytes=2097152 name=l2-e9 package=0 die=0 core=36
+cache level=3 kind=unified bytes=12582912 name=l3 package=0 die=0 core=36
+cache level=1 kind=data bytes=32768 name=d37 package=0 die=0 core=37
+cache level=2 kind=unified bytes=2097152 name=l2-e9 package=0 die=0 core=37
+cache level=3 kind=unified bytes=12582912 name=l3 package=0 die=0 core=37
+cache level=1 kind=data bytes=32768 name=d38 package=0 die=0 core=38
+cache level=2 kind=unified bytes=2097152 name=l2-e9 package=0 die=0 core=38
+cache level=3 kind=unified bytes=12582912 name=l3 package=0 die=0 core=38
+cache level=1 kind=data bytes=32768 name=d39 package=0 die=0 core=39
+cache level=2 kind=unified bytes=2097152 name=l2-e9 package=0 die=0 core=39
+cache level=3 kind=unified bytes=12582912 name=l3 package=0 die=0 core=39
+check name=processors result=agrees
+check name=segments result=agrees
+check name=memory result=missing

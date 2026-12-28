@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: Apache-2.0
+# Measures what one Kani run needs on a hosted runner: the memory, processors
+# and disk that the runner offers, the limits that apply to the job, and the
+# memory that the run takes, sampled while it runs. Started by hand only, for
+# one or a few harnesses. It verifies nothing that full.yml does not: a pass
+# here is a measurement, and full.yml stays the record of a verification.
+name: Kani resources
+on:
+  workflow_dispatch:
+    inputs:
+      harnesses:
+        description: Harness names, separated by spaces, as in crates/core/verify/parts.txt
+        required: true
+      solver:
+        description: SAT solver for CBMC (cadical, kissat or minisat)
+        required: true
+        default: cadical
+permissions:
+  contents: read
+jobs:
+  measure:
+    name: Kani resources, ${{ inputs.solver }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      KANI_VERSION: 0.68.0
+      HARNESSES: ${{ inputs.harnesses }}
+      SOLVER: ${{ inputs.solver }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: What the runner offers
+        run: tools/ci/resources.sh offer
+      - name: Install Kani
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo +stable install --locked "kani-verifier@$KANI_VERSION"
+          cargo kani setup
+          cargo kani --version
+      - name: Run the harnesses and sample memory
+        working-directory: crates/core
+        run: |
+          case "$SOLVER" in cadical|kissat|minisat) ;; *) echo "unknown solver"; exit 2;; esac
+          args=""
+          for h in $HARNESSES; do args="$args --harness $h"; done
+          ../../tools/ci/resources.sh sample "$RUNNER_TEMP/samples.txt" &
+          sampler=$!
+          # If the job is ended from outside, say what memory looked like.
+          trap '../../tools/ci/resources.sh after "$RUNNER_TEMP/samples.txt"; exit 143' TERM
+          set +e
+          # shellcheck disable=SC2086
+          # In the background, so that the trap above runs at once.
+          /usr/bin/time -v cargo kani --output-format terse --exact --solver "$SOLVER" $args \
+            > "$RUNNER_TEMP/kani.log" 2> "$RUNNER_TEMP/time.txt" &
+          wait $!
+          status=$?
+          set -e
+          kill "$sampler" 2>/dev/null || true
+          grep -E "VERIFICATION|Verification Time|Complete -|successfully|FAILED|Checking harness" "$RUNNER_TEMP/kani.log" || true
+          grep -E "Maximum resident|Elapsed|Exit status" "$RUNNER_TEMP/time.txt" || true
+          echo "kani exit status $status"
+          echo "$status" > "$RUNNER_TEMP/status"
+      - name: What the run took
+        if: always()
+        run: |
+          tools/ci/resources.sh after "$RUNNER_TEMP/samples.txt"
+          test "$(cat "$RUNNER_TEMP/status" 2>/dev/null)" = 0

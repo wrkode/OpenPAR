@@ -1,0 +1,50 @@
+# A device list that may be incomplete, without one network function. Its absence proves nothing.
+# Synthetic. Describes no real machine.
+openpar-inventory 3
+platform synthetic-laptop
+granule 4096
+smt on
+processors complete
+node 0
+cpu 0 core 0 socket 0 node 0 kind uniform
+cpu 1 core 0 socket 0 node 0 kind uniform
+cpu 2 core 1 socket 0 node 0 kind uniform
+cpu 3 core 1 socket 0 node 0 kind uniform
+memory 0x1000 0x9f000 node 0
+memory 0x100000 0x60000000 node 0
+memory 0x100000000 0x200000000 node 0
+reserved 0x5e000000 0x60000000 firmware
+reserved 0x5e000000 0x60000000 device-dma
+pci unknown
+device 0000:00:02.0 class 030000 parent root firmware-dma yes remapped unknown
+bridge 0000:00:1c.0 secondary 3 subordinate 3 class 060400 parent root firmware-dma no remapped unknown
+bridge 0000:00:1c.1 secondary 4 subordinate 4 class 060400 parent root firmware-dma no remapped unknown
+device 0000:03:00.0 class 020000 parent 0000:00:1c.0 firmware-dma no remapped yes
+domain dma device:0000:03:00.0 device:0000:03:00.0 reported
+domain interrupt device:0000:03:00.0 device:0000:03:00.0 reported
+domain reset device:0000:03:00.0 device:0000:03:00.0 inferred
+cache 1 data 32768 core:0 core:0
+cache 1 data 32768 core:1 core:1
+cache 3 unified 4194304 core:0 core:0
+cache 3 unified 4194304 core:0 core:1
+feature checked-memory yes derived
+feature checked-processors yes derived
+feature checked-segments yes derived
+feature ept yes observed hardware-advertisement
+feature interrupt-remapping-active yes observed runtime-observation
+feature interrupt-remapping-advertised yes observed firmware-description
+feature interrupt-remapping-detected yes observed hardware-advertisement
+feature interrupt-remapping-sources-agree yes derived
+feature remapping-unit-ignored-for-graphics yes observed discovery-environment
+feature remapping-units-visible no observed discovery-environment
+feature vmx yes observed hardware-advertisement
+feature vt-d yes observed firmware-description
+feature vt-d-setting yes declared firmware-description by operator on 2026-12-01 via setup-screen
+discovery tool-version 2
+discovery script sha256-00ff00ff
+discovery revision 0123abcd
+discovery revision-basis stated
+discovery kernel 6.1.0-synthetic
+discovery exit-status 3
+discovery completeness problems
+problem device-isolation

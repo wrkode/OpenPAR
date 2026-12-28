@@ -1,0 +1,14 @@
+platform=synthetic-many-cores
+monitor=dedicated
+monitor cores=0-1 memory=[0x100000,0x40100000) devices=none
+partition:1 cores=42-131 memory=[0x40100000,0x7f000000),[0x900000000,0x20c1100000) devices=none
+partition:2 cores=144-191 memory=[0x3100000000,0x4100000000) devices=none
+partition:3 cores=2-41 memory=[0x100000000,0x900000000) devices=none
+unassigned cores=132-143 memory=[0x20c1100000,0x2100000000)@1,[0x2100000000,0x3100000000)@2 devices=none
+account cores total=192 monitor=2 partitions=178 held=0 unassigned=12
+account bytes total=0x4080000000 reserved=0x1100000 monitor=0x40000000 partitions=0x3000000000 held=0x0 unassigned=0x103ef00000
+account devices total=0 monitor=0 partitions=0 held=0 unassigned=0
+identity inventory sha256:49f76b4af5dbb480393bc5d0f67294647dc28f6a96c9575d3afddd4521e042c2
+identity intent sha256:60af21def9bf0da9d1e6c2e76fd00f3ccaa1d0822b1dc1fb14ec5280a83f088c
+identity plan sha256:fe7785898b126c8d40e84c6fbd3b07cee942b354f067390d8b2e82ab59b8a8dd
+Simulation passed. No hardware changes. Runtime capabilities not evaluated.

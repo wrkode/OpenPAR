@@ -1,0 +1,21 @@
+# The logical clock is found unreliable while A restarts: the restart ends
+# unconfirmed, nothing that needs freshness is accepted, the clock is no
+# longer read, and containment of an instance still works; containment of a
+# whole partition or of the platform is refused without an emergency policy
+# (docs/specifications/authorities.md, section 7, C7). Then: a clock that reaches its
+# last value loses freshness the same way.
+partitions 2
+start A
+answer A
+start B
+answer B
+restart A
+clock-fault
+show
+recover A
+recover-platform
+clock 2
+contain-partition B
+contain all
+contain B
+show

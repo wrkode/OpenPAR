@@ -1,0 +1,28 @@
+# Memory in many pieces with firmware, device and DMA holes.
+# Synthetic. Describes no real machine.
+openpar-inventory 2
+platform synthetic-fragmented
+granule 4096
+smt off
+node 0
+cpu 0 core 0 socket 0 node 0 kind uniform
+cpu 1 core 1 socket 0 node 0 kind uniform
+cpu 2 core 2 socket 0 node 0 kind uniform
+cpu 3 core 3 socket 0 node 0 kind uniform
+cpu 4 core 4 socket 0 node 0 kind uniform
+cpu 5 core 5 socket 0 node 0 kind uniform
+cpu 6 core 6 socket 0 node 0 kind uniform
+cpu 7 core 7 socket 0 node 0 kind uniform
+memory 0x0 0xa0000 node 0
+memory 0x100000 0x1b000000 node 0
+memory 0x1b200000 0x3c000000 node 0
+memory 0x3c000000 0x7a000000 node 0
+memory 0x100000000 0x180000000 node 0
+memory 0x190000000 0x240000000 node 0
+reserved 0x100000 0x200000 firmware
+reserved 0x20000000 0x20100000 device-dma
+reserved 0x200ff000 0x20200000 firmware
+reserved 0x3bfff000 0x3c001000 firmware
+reserved 0x7a000000 0x80000000 device
+reserved 0x140000000 0x140001000 other
+pci complete

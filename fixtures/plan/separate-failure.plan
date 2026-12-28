@@ -1,0 +1,12 @@
+# Must be refused: nothing is known about what cores and cards fail with.
+openpar-intent 2
+monitor resident
+claim monitor memory-size 0x1000000
+claim monitor locality any
+claim partition:1 core-count 1
+claim partition:1 memory-size 0x1000000
+claim partition:1 locality node 0
+claim partition:1 separate failure
+claim partition:2 core-count 1
+claim partition:2 memory-size 0x1000000
+claim partition:2 locality node 1

@@ -1,0 +1,2 @@
+Rejected: E_DOMAIN_SPLIT holder=partition:1 resource=device:0000:03:00.0 kind=reset other=device:0000:03:00.1 owner=unassigned
+  [UnsatisfiableConstraints] The two resources depend on each other but do not have the same owner.

@@ -1,0 +1,2 @@
+Rejected: E_DOMAIN_UNKNOWN holder=partition:2 resource=device:0000:04:00.0 kind=interrupt
+  [InsufficientEvidence] It is not known what else shares this dependency, so separation cannot be shown.

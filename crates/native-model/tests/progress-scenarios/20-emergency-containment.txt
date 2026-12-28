@@ -1,0 +1,18 @@
+# docs/specifications/authorities.md, section 7, C7: with an emergency authorization policy configured,
+# partition-wide and platform-wide containment are accepted without
+# freshness; nothing else that needs freshness is.
+partitions 3
+policy emergency yes
+start A
+answer A
+start B
+answer B
+start C
+answer C
+clock-fault
+restart C
+contain-partition A
+show
+contain all
+recover-platform
+show

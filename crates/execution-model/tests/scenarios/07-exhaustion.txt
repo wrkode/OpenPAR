@@ -1,0 +1,15 @@
+# Exhaustion is refused before anything changes.
+record processors=2 structures=1
+request boot plan => refused:structures state=defined free=1 epoch=0
+record processors=1 structures=1 epoch=18446744073709551615
+request boot plan => refused:epochs state=defined
+record processors=1 structures=1 epoch=18446744073709551614
+request boot plan => accepted epoch=18446744073709551615
+step => accepted
+step => accepted
+step => accepted state=running
+request reboot self => refused:epochs state=running
+record processors=1 structures=1 image=no
+request boot plan => refused:image
+record processors=1 structures=1 cores=no
+request boot plan => refused:cores

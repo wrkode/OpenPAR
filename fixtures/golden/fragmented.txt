@@ -1,0 +1,13 @@
+platform=synthetic-fragmented
+monitor=dedicated
+monitor cores=0 memory=[0x200000,0x1200000) devices=none
+partition:1 cores=1-3 memory=[0x0,0xa0000),[0x1200000,0x1b000000),[0x1b200000,0x20000000),[0x20200000,0x3bfff000),[0x3c001000,0x7a000000),[0x100000000,0x140000000),[0x140001000,0x167563000) devices=none
+partition:2 cores=4-6 memory=[0x190000000,0x1b0000000) devices=none
+unassigned cores=7 memory=[0x167563000,0x180000000)@0,[0x1b0000000,0x240000000)@0 devices=none
+account cores total=8 monitor=1 partitions=6 held=0 unassigned=1
+account bytes total=0x1a9da0000 reserved=0x303000 monitor=0x1000000 partitions=0x100000000 held=0x0 unassigned=0xa8a9d000
+account devices total=0 monitor=0 partitions=0 held=0 unassigned=0
+identity inventory sha256:896609dfb58eea68127cc6ac35f65e7e09849bb00186d6153cacfbe36adadd03
+identity intent sha256:226f8abb6d32b6cb79b7835e22074ed2649b1ac3cf7ddb2c8ac06c8b3706c9e4
+identity plan sha256:263a9fe9ce89d7ac61dc42581b46a86ce674fae235ef5042e7c1e7266136c327
+Simulation passed. No hardware changes. Runtime capabilities not evaluated.

@@ -1,0 +1,14 @@
+# Fast cores for one partition and efficient ones for the other.
+openpar-intent 2
+monitor resident
+claim monitor memory-size 0x1000000
+claim monitor locality any
+claim partition:1 core-count 2
+claim partition:1 core-kind performance
+claim partition:1 memory-size 0x40000000
+claim partition:1 locality any
+claim partition:2 core-count 6
+claim partition:2 core-kind efficiency
+claim partition:2 memory-size 0x40000000
+claim partition:2 device 0000:02:00.0
+claim partition:2 locality any

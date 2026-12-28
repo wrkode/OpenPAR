@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+[workspace]
+members = ["crates/digest", "crates/tables", "crates/core", "crates/plan", "crates/sim", "crates/capture", "crates/ctl", "crates/probe", "crates/native-model", "crates/execution-model", "crates/boot-stage", "crates/monitor"]
+resolver = "2"
+
+[workspace.package]
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/wrkode/OpenPAR"

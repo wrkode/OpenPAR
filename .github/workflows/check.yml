@@ -1,0 +1,171 @@
+# SPDX-License-Identifier: Apache-2.0
+# The normal feedback loop. Hosted runners are virtual machines, so a pass shows
+# that the software works on Linux x86-64. It says nothing about any hardware.
+name: check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+# A newer push to a working branch, or to a pull request, makes an older run
+# pointless. A push to main is never cancelled: a later documentation-only push
+# relies on it having run to the end (see the scope job). A run that full
+# verification calls, or one started by hand, is never cancelled either.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref != 'refs/heads/main') }}
+jobs:
+  # A push that changes only documentation (tools/ci/affected.py decides; not
+  # docs/specifications/resource-model.md, which tests read) needs only its links checked.
+  # Anything else, any other event, and any doubt run everything.
+  # "Only documentation" is counted from a revision whose code has had a
+  # complete run: on main, the previous head (`before`), since runs on main are
+  # never cancelled; on any other branch, whose runs a newer push cancels, the
+  # merge base with origin/main, so the branch's own code always runs. A
+  # `before` of all zeros (a new branch), one that is not a commit here, or one
+  # that is not an ancestor of the head (a forced push) runs everything.
+  # Whether that earlier run passed is not known here (asking would need the
+  # actions: read permission): a failed run stays red on its own commit, and a
+  # documentation-only push after it does not repeat it.
+  scope:
+    name: what changed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      docs: ${{ steps.scope.outputs.docs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Links of every page
+        run: python3 -I tools/check-links.py
+      - name: Nothing that does not belong in a public repository
+        run: python3 -I tools/ci/hygiene.py
+      # Developer Certificate of Origin: every commit of a pull request needs a
+      # Signed-off-by line (CONTRIBUTING.md). Merge commits are left out.
+      - name: Every commit is signed off
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          commits=$(git rev-list --no-merges "$BASE..$HEAD_SHA")
+          for c in $commits; do
+            if ! git show -s --format=%B "$c" | grep -qE '^Signed-off-by: .+ <.+@.+>$'; then
+              echo "::error::commit $c has no Signed-off-by line; see CONTRIBUTING.md"
+              missing=1
+            fi
+          done
+          exit "$missing"
+      - name: Documentation only?
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          docs=false
+          base=
+          if [ "$EVENT" = push ]; then
+            if [ "$REF" = refs/heads/main ]; then
+              base=$BEFORE
+            else
+              base=$(git merge-base HEAD origin/main 2>/dev/null) || base=
+            fi
+          fi
+          case "$base" in ''|*[!0-9a-f]*|0000000000000000000000000000000000000000) base= ;; esac
+          if [ -n "$base" ] && git cat-file -e "$base^{commit}" 2>/dev/null &&
+              git merge-base --is-ancestor "$base" HEAD; then
+            scope=$(python3 -I tools/ci/affected.py --base "$base" | awk '$1 == "scope" { print $2 }')
+            [ "$scope" != docs ] || docs=true
+          else
+            base=
+          fi
+          echo "compared with: ${base:-nothing}; documentation only: $docs"
+          echo "docs=$docs" >> "$GITHUB_OUTPUT"
+  check:
+    needs: scope
+    if: needs.scope.outputs.docs != 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: stable
+            toolchain: stable
+            option: ""
+          - name: minimum version
+            toolchain: 1.85.0
+            option: --msrv
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the compiler
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal \
+            --component rustfmt,clippy --target x86_64-unknown-none,x86_64-unknown-uefi
+          uname -srm
+      - name: Run all checks
+        run: tools/check.sh ${{ matrix.option }}
+      - name: Same results from an optimized build
+        run: |
+          cargo build --release --locked -p openparctl
+          tools/replay.sh target/release/openparctl
+  firmware:
+    needs: scope
+    if: needs.scope.outputs.docs != 'true'
+    name: emulated UEFI boot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - name: Install the emulator
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -q -y --no-install-recommends qemu-system-x86 ovmf
+          qemu-system-x86_64 --version
+      - name: Build the probe
+        run: |
+          rustup toolchain install stable --profile minimal --target x86_64-unknown-uefi
+          cargo +stable build --release --locked -p openpar-probe --target x86_64-unknown-uefi
+      - name: Boot it twice in software emulation
+        env:
+          OVMF_CODE: /usr/share/OVMF/OVMF_CODE_4M.fd
+          OVMF_VARS: /usr/share/OVMF/OVMF_VARS_4M.fd
+        run: |
+          probe=target/x86_64-unknown-uefi/release/openpar-probe.efi
+          tools/boot-probe.sh "$probe" first.log
+          tools/boot-probe.sh "$probe" second.log
+          cmp first.log second.log
+          cmp first.log.facts second.log.facts
+      - name: The reproducible build behaves the same
+        env:
+          OVMF_CODE: /usr/share/OVMF/OVMF_CODE_4M.fd
+          OVMF_VARS: /usr/share/OVMF/OVMF_VARS_4M.fd
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal --target x86_64-unknown-uefi
+          tools/probe-build.sh 1.85.0
+          tools/boot-probe.sh target/reproducible/x86_64-unknown-uefi/release/openpar-probe.efi third.log
+          # Another compiler gives a program of another size. The firmware
+          # then loads it into other pages, and the rest stays free. Apart
+          # from that the output must be the same.
+          same() {
+            tr -d '\r' <"$1" | sed -n '/^OPENPAR PROBE 2/,/^OPENPAR PROBE RESULT/p' |
+              grep -vE '^memory (loader-code|conventional):' | sed 's/ free-pages=[0-9]*//'
+          }
+          pages() {
+            tr -d '\r' <"$1" | awk -F'pages=' '/^memory (loader-code|conventional):/ { n += $2 } END { print n }'
+          }
+          diff <(same first.log) <(same third.log)
+          test "$(pages first.log)" = "$(pages third.log)"
+          echo "same output, $(pages first.log) pages of program and free memory in both"

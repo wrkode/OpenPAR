@@ -1,0 +1,18 @@
+# Reports that come late, but within each step's budget: the restart completes.
+partitions 2
+start A
+answer A
+start B
+answer B
+restart A
+clock 3
+done A
+clock 4
+done A
+clock 4
+done A
+clock 2
+done A
+clock 1
+done A
+show

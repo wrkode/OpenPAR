@@ -1,0 +1,12 @@
+# Exact placement. The monitor has its own core here, which is a choice.
+openpar-intent 2
+monitor dedicated
+claim monitor cores 0
+claim monitor memory 0x200000 0x4000000
+claim monitor locality any
+claim partition:1 cores 1
+claim partition:1 memory 0x4000000 0x40000000
+claim partition:1 locality any
+claim partition:2 cores 2-3
+claim partition:2 memory 0x40000000 0x80000000
+claim partition:2 locality any

@@ -1,0 +1,17 @@
+# Every step has its own budget: a slow but steady environment completes; one
+# that misses a single step's budget fails the operation, whatever came before.
+partitions 1
+start A
+clock 4
+done A
+clock 4
+done A
+show
+restart A
+clock 4
+done A
+clock 4
+done A
+clock 5
+done A stale
+show

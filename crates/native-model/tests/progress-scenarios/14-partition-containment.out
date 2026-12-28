@@ -1,0 +1,42 @@
+partitions 2
+start A
+  -> accepted
+answer A
+  -> done
+  -> done; completed start A
+start B
+  -> accepted
+answer B
+  -> done
+  -> done; completed start B
+prepare any contain-partition A
+  (prepared, not sent)
+restart A
+  -> accepted
+answer A
+  -> done
+  -> done
+  -> done
+  -> done
+  -> done; completed restart A
+deliver any
+  -> accepted; contained A; failed A
+show
+  A failed guest=stopped op=- version=5 epoch=2 progress=0 uncertain=- memory=image
+  B running guest=may-run op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0
+restart A
+  -> refused wrong-phase
+recover A
+  -> accepted
+answer A
+  -> done
+  -> done
+  -> done
+  -> done
+  -> done
+  -> done; completed recover A
+show
+  A running guest=may-run op=- version=7 epoch=3 progress=0 uncertain=- memory=image
+  B running guest=may-run op=- version=2 epoch=1 progress=0 uncertain=- memory=image
+  platform=ok failure-epoch=0 evidence=- fresh=yes endpoint=up clock=0

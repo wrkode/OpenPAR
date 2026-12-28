@@ -1,0 +1,15 @@
+# The management endpoint goes down while A restarts: the restart completes,
+# nothing new is accepted, B keeps its record.
+partitions 2
+start A
+answer A
+start B
+answer B
+restart A
+done A
+endpoint down
+stop B
+answer A
+contain A
+endpoint up
+show

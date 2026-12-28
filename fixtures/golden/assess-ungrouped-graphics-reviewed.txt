@@ -1,0 +1,83 @@
+platform=synthetic-laptop
+processors=4 cores=2 kinds=uniform:2 nodes=1 segments=1
+available-memory=0x15df9e000 largest-extent=0x100000000
+device-list=complete endpoints=3 bridges=2
+dependency dma inferred=0 reported=2 observed=0 unisolated=0 unknown=1
+dependency interrupt inferred=0 reported=2 observed=0 unisolated=0 unknown=1
+dependency reset inferred=2 reported=0 observed=0 unisolated=0 unknown=1
+dependency power inferred=0 reported=0 observed=0 unisolated=0 unknown=6
+dependency failure inferred=0 reported=0 observed=0 unisolated=0 unknown=6
+cache level=1 kind=data count=2
+cache level=3 kind=unified count=1
+feature checked-memory yes
+feature checked-processors yes
+feature checked-segments yes
+feature ept yes
+feature interrupt-remapping-active yes
+feature interrupt-remapping-advertised yes
+feature interrupt-remapping-sources-agree yes
+feature remapping-unit-ignored-for-graphics yes
+feature remapping-units-visible no
+feature vmx yes
+feature vt-d yes
+interrupt-remapping advertised=yes detected=unknown active=yes coverage=unknown sources-agree=yes qualified=no
+note: firmware describes a remapping unit that the operating system does not show, so what that unit can do is unknown
+note: the kernel said that it ignores the remapping unit of integrated graphics. That is a rule of the kernel, not a finding about the hardware
+note: remapping that the operating system switched on is not hardware qualification
+device 0000:00:02.0 class 030000 cannot be assigned: dma boundary of 0000:00:02.0 is unknown
+device 0000:03:00.0 class 020000 can have its own owner
+device 0000:04:00.0 class 020000 can have its own owner
+every plan is blocked: 0000:00:02.0 could reach memory or interrupts of others
+runtime example-runtime@r1/static
+note: the profile is about platform synthetic-server, so its claims do not apply here
+processors 4: within 60
+segments 1: within 1
+needs vmx: present
+needs ept: present
+needs vt-d: present
+needs interrupt-remapping: UNKNOWN, must be established
+capability exclusive-cpu: claimed if dedicated-processors
+capability private-memory: claimed if disjoint-ranges, setup-verified, tested-configuration
+capability dma-remapping: unknown
+capability interrupt-remapping: unknown
+capability independent-launch: not supported
+capability independent-shutdown: claimed if peer-running
+capability operator-relaunch: not supported
+capability guest-reboot: not supported
+capability fault-containment: claimed if peer-running
+capability device-reset-containment: not supported
+capability host-independence: claimed if no-management-guest
+summary openpar-model: blocked for every plan, 1 reason above
+summary firmware-inventory: device-list=complete firmware-comparison processors=agrees segments=agrees memory=agrees
+summary runtime example-runtime@r1/static representation: unknown, feature interrupt-remapping
+summary runtime example-runtime@r1/static limits: within the limits that the profile states
+summary runtime example-runtime@r1/static capabilities: claimed=0 claimed-with-conditions=5 not-supported=4 unknown=2
+summary runtime example-runtime@r1/static applies-to-this-machine: no, the profile is about platform synthetic-server
+summary runtime example-runtime@r1/static evidence: insufficient, observations source-reviewed=11, of them on this machine's hardware 0; the inventory is not authenticated
+summary runtime example-runtime@r1/static qualifies-this-machine: no. This is about the runtime, not about OpenPAR
+summary unknown: boundary dma=1, boundary interrupt=1, boundary reset=1, boundary power=6, boundary failure=6, interrupt-remapping (sources above)
+summary unverified: every row: the inventory is a file and nothing authenticates it; runtime claims=5
+summary needs-physical-qualification: dma=2 device boundaries not observed; interrupt=2 device boundaries not observed; reset=2 device boundaries not observed; interrupt remapping; any runtime on this machine; any separation claim
+This report repeats what the inventory says. It qualifies nothing. An advertised reset is not an observed one.
+layers processors=complete offline=0 problems=0
+layers facts observed=7 declared=0 derived=4
+layers hardware-advertisement observed=2 declared=0
+layers firmware-description observed=2 declared=0
+layers discovery-environment observed=2 declared=0
+layers runtime-observation observed=1 declared=0
+layers physically-qualified observed=0 declared=0
+layers discovery-settings known=0 of 11
+need dma-remapping hardware-advertisement: not-observed
+need dma-remapping firmware-description: supports
+need dma-remapping runtime-observation: not-observed
+need dma-remapping physically-qualified: unavailable, needs an authenticated record, which nothing can make
+need interrupt-remapping hardware-advertisement: not-observed
+need interrupt-remapping firmware-description: supports
+need interrupt-remapping runtime-observation: other-system, observed in the discovery environment only, not in the runtime of a plan
+need interrupt-remapping physically-qualified: unavailable, needs an authenticated record, which nothing can make
+need device-reset-containment hardware-advertisement: not-observed
+need device-reset-containment physically-qualified: unavailable, needs an authenticated record, which nothing can make
+negative remapping-units-visible: observed discovery-environment only; it says nothing of another category of evidence or of the hardware itself
+qualified-for-hardware dma-remapping: no
+qualified-for-hardware interrupt-remapping: no
+qualified-for-hardware device-reset-containment: no

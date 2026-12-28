@@ -1,0 +1,52 @@
+# Kani harnesses of crates/native-model by CI job. Every harness of
+# crates/native-model/verify is named here exactly once; tools/ci/kani-parts.py
+# checks that and makes the CI matrix, as for crates/core/verify/parts.txt.
+# Each lifecycle property is proved once per class of input (requests, exits,
+# everything else); together the three are every input. Peaks below were
+# measured on a development machine, largest process, one harness at a time.
+#
+# part native-workstation (workstation): 7.4 to 8.3 GB each,
+# too close to the 7.75 GiB of a hosted runner to be reliable
+# there (docs/verification/overview.md, "Kani resources"); about 2 to 4 min each
+verify_lifecycle::well_formed_after_any_other_input
+verify_lifecycle::requests_change_only_their_partition
+verify_lifecycle::exits_change_only_their_partition
+verify_lifecycle::other_inputs_change_only_their_partition
+verify_lifecycle::a_tick_advances_each_partition_from_its_own_record
+# part native-lifecycle-a: L4, L7, L11, L14; cut by the seconds each took on a
+# hosted runner: about 420 s
+verify_lifecycle::accepted_numbers_grow_on_other_inputs
+verify_lifecycle::quarantine_survives_other_inputs
+verify_lifecycle::the_source_of_a_request_changes_nothing
+verify_lifecycle::the_endpoint_touches_no_partition
+# part native-lifecycle-b: L1, L10, L4, L7: about 390 s
+verify_lifecycle::well_formed_after_a_request
+verify_lifecycle::well_formed_after_an_exit
+verify_lifecycle::accepted_numbers_grow_on_requests
+verify_lifecycle::accepted_numbers_grow_on_exits
+verify_lifecycle::quarantine_survives_requests
+verify_lifecycle::quarantine_survives_exits
+# part native-exits-mapping: every raw exit, every pair of extents
+verify_exit::every_exit_has_one_local_outcome
+verify_exit::no_shared_register_passes_through
+verify_mapping::layout_is_the_definition
+# part native-handover-v2: the contract's placement arithmetic and
+# disjointness check
+verify_handover_v2::placement_stays_inside_its_footprint
+verify_handover_v2::disjointness_is_exact_for_three_extents
+# The processor accounting for any log of up to three confirmations
+verify_bringup::accounting_is_consistent_for_any_log
+# A processor's resources follow its identity alone
+verify_bringup::each_identity_finds_only_its_own_entry
+# part native-progress-workstation (workstation): the progress model, 6.9 to 14.3 GB each
+# on the workstation, beyond a hosted runner; about 2 to 10 min each
+verify_progress::well_formed_after_a_report
+verify_progress::well_formed_after_a_clock_tick
+verify_progress::well_formed_after_a_request_or_order
+verify_progress::well_formed_after_any_other_input
+verify_progress::requests_and_orders_change_only_their_partition
+verify_progress::other_inputs_change_only_their_partition
+verify_progress::a_clock_tick_acts_on_each_partition_alone
+# part native-progress: the progress model that fits a hosted runner; at most 5.5 GB
+verify_progress::reports_change_only_their_partition
+verify_progress::unknown_containment_is_never_local

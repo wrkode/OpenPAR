@@ -1,0 +1,14 @@
+# expect E_CPU_DUPLICATE
+# Synthetic. Describes no real machine.
+openpar-inventory 2
+platform synthetic-single
+granule 4096
+smt off
+node 0
+cpu 0 core 0 socket 0 node 0 kind uniform
+cpu 1 core 1 socket 0 node 0 kind uniform
+cpu 2 core 2 socket 0 node 0 kind uniform
+cpu 2 core 3 socket 0 node 0 kind uniform
+memory 0x0 0x80000000 node 0
+reserved 0x0 0x200000 firmware
+pci complete

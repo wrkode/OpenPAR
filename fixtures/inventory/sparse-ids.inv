@@ -1,0 +1,20 @@
+# Processor, core, socket and node numbers with gaps, listed out of order.
+# Synthetic. Describes no real machine.
+openpar-inventory 2
+platform synthetic-sparse
+granule 4096
+smt on
+node 7
+node 2
+cpu 200 core 4096 socket 9 node 7 kind uniform
+cpu 0 core 0 socket 3 node 2 kind uniform
+cpu 17 core 0 socket 3 node 2 kind uniform
+cpu 264 core 4096 socket 9 node 7 kind uniform
+cpu 8 core 512 socket 3 node 2 kind uniform
+cpu 25 core 512 socket 3 node 2 kind uniform
+cpu 4294967295 core 4294967295 socket 9 node 7 kind uniform
+cpu 328 core 4294967295 socket 9 node 7 kind uniform
+memory 0x400000000 0x500000000 node 7
+memory 0x0 0x100000000 node 2
+reserved 0x0 0x100000 firmware
+pci complete

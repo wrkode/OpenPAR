@@ -1,0 +1,14 @@
+platform=synthetic-dual
+monitor=resident
+monitor cores=none memory=[0x20100000,0x24100000) devices=none
+partition:1 cores=0-1 memory=[0x100000,0x20100000) devices=none
+partition:2 cores=2-3 memory=[0x44000000,0x64000000) devices=none
+held:1 cores=4 memory=none devices=none
+unassigned cores=5-15 memory=[0x24100000,0x40000000)@0,[0x64000000,0x80000000)@0,[0x100000000,0x880000000)@0,[0x880000000,0x1080000000)@1 devices=none
+account cores total=16 monitor=0 partitions=4 held=1 unassigned=11
+account bytes total=0x1000000000 reserved=0x4100000 monitor=0x4000000 partitions=0x40000000 held=0x0 unassigned=0xfb7f00000
+account devices total=0 monitor=0 partitions=0 held=0 unassigned=0
+identity inventory sha256:c29fe8fe5b466eff5ed9a4fed734151922fc36b9d357454ee265e1d162c5d9e2
+identity intent sha256:534f1dee581e0b80dc4c644bbc4c1f8c8d36bb84a8823b5fb29f233a89a34420
+identity plan sha256:1adab9f8194037ddde2705b29e3889d1196b29be7a4104db22db23cdd0349fb2
+Simulation passed. No hardware changes. Runtime capabilities not evaluated.
